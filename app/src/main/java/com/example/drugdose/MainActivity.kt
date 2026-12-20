@@ -104,6 +104,12 @@ class MainActivity : AppCompatActivity() {
             showFormulaDialog()
         }
 
+        val btnCalcola = findViewById<Button>(R.id.btnCalcola)
+
+        btnCalcola.setOnClickListener {
+            calculateDose()
+        }
+
 
     }
 
@@ -285,4 +291,49 @@ class MainActivity : AppCompatActivity() {
     }
 
 
+    private fun calculateDose() {
+
+        when {
+            farmacoSelezionato == null -> {
+                showMessage(
+                    "Attenzione",
+                    "Seleziona prima un farmaco."
+                )
+            }
+
+            indicazioneSelezionata == null -> {
+                showMessage(
+                    "Attenzione",
+                    "Seleziona prima un'indicazione clinica."
+                )
+            }
+
+            pesoPaziente == null ||
+                    altezzaPaziente == null ||
+                    etaPaziente == null -> {
+                showMessage(
+                    "Attenzione",
+                    "Inserisci prima tutti i dati del paziente."
+                )
+            }
+
+            else -> {
+                showMessage(
+                    "Calcolo non disponibile",
+                    "Il farmaco selezionato è $farmacoSelezionato.\n\n" +
+                            "La regola numerica di dosaggio non è ancora configurata. " +
+                            "Sarà necessario caricare una regola verificata prima " +
+                            "di poter calcolare la dose."
+                )
+            }
+        }
+    }
+
+    private fun showMessage(title: String, message: String) {
+        AlertDialog.Builder(this)
+            .setTitle(title)
+            .setMessage(message)
+            .setPositiveButton("OK", null)
+            .show()
+    }
 }
