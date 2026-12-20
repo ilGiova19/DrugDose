@@ -10,10 +10,10 @@ import androidx.appcompat.app.AlertDialog
 
 class MainActivity : AppCompatActivity() {
 
-    private var selectedDrug: String? = null
+    private var farmacoSelezionato: String? = null
 
 
-    private val drugs = arrayOf(
+    private val farmaci = arrayOf(
         "Ivermectina",
         "Farmaco B",
         "Farmaco C",
@@ -21,7 +21,7 @@ class MainActivity : AppCompatActivity() {
     )
 
     // Indicazioni cliniche associate ai farmaci
-    private val indications = mapOf(
+    private val indicazioni = mapOf(
         "Ivermectina" to arrayOf(
             "Scabbia"
         ),
@@ -38,7 +38,12 @@ class MainActivity : AppCompatActivity() {
         )
     )
 
-    private var selectedIndication: String? = null
+    private var indicazioneSelezionata: String? = null
+
+
+    private var pesoPaziente: Double? = null
+    private var altezzaPaziente: Double? = null
+    private var etaPaziente: Int? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,28 +63,43 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Pulsante selezione farmaco
-        val btnSelectDrug = findViewById<Button>(R.id.btnSelezionaFarmaco)
+        val btnSelezionaFarmaco = findViewById<Button>(R.id.btnSelezionaFarmaco)
 
-        btnSelectDrug.setOnClickListener {
-            showDrugSelection()
+
+        btnSelezionaFarmaco.setOnClickListener {
+            selezionaFarmaco()
         }
+        
+        val btnIndicazione = findViewById<Button>(R.id.btnIndicazione)
+
+        btnIndicazione.setOnClickListener {
+            selezionaIndicazione()
+        }
+
+        val btnPatientData = findViewById<Button>(R.id.btnDatipaziente)
+
+        btnPatientData.setOnClickListener {
+            mostraDatiPaziente()
+        }
+
+
     }
 
-    private fun showDrugSelection() {
+    private fun selezionaFarmaco() {
 
         AlertDialog.Builder(this)
             .setTitle("Seleziona farmaco")
-            .setSingleChoiceItems(drugs, -1) { dialog, which ->
+            .setSingleChoiceItems(farmaci, -1) { dialog, which ->
 
-                selectedDrug = drugs[which]
+                farmacoSelezionato = farmaci[which]
 
-                selectedIndication = null
+                indicazioneSelezionata = null
 
                 findViewById<Button>(R.id.btnIndicazione).text =
                     "Indicazione clinica"
 
                 findViewById<Button>(R.id.btnSelezionaFarmaco).text =
-                    selectedDrug
+                    farmacoSelezionato
 
                 dialog.dismiss()
             }
@@ -87,9 +107,9 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
-    private fun showIndicationSelection() {
+    private fun selezionaIndicazione() {
 
-        if (selectedDrug == null) {
+        if (farmacoSelezionato == null) {
             AlertDialog.Builder(this)
                 .setTitle("Attenzione")
                 .setMessage("Seleziona prima un farmaco.")
@@ -98,7 +118,7 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        val availableIndications = indications[selectedDrug]
+        val availableIndications = indicazioni[farmacoSelezionato]
 
         if (availableIndications.isNullOrEmpty()) {
             return
@@ -108,14 +128,99 @@ class MainActivity : AppCompatActivity() {
             .setTitle("Seleziona indicazione clinica")
             .setItems(availableIndications) { dialog, which ->
 
-                selectedIndication = availableIndications[which]
+                indicazioneSelezionata = availableIndications[which]
 
                 findViewById<Button>(R.id.btnIndicazione).text =
-                    selectedIndication
+                    indicazioneSelezionata
 
                 dialog.dismiss()
             }
             .setNegativeButton("Annulla", null)
             .show()
     }
+
+
+
+    private fun mostraDatiPaziente() {
+
+        val container = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(50, 20, 50, 0)
+        }
+
+        val weightInput = android.widget.EditText(this).apply {
+            hint = "Peso in kg"
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER or
+                    android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
+            setText(pesoPaziente?.toString() ?: "")
+        }
+
+        val heightInput = android.widget.EditText(this).apply {
+            hint = "Altezza in cm"
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER or
+                    android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
+            setText(altezzaPaziente?.toString() ?: "")
+        }
+
+        val ageInput = android.widget.EditText(this).apply {
+            hint = "Età in anni"
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER
+            setText(etaPaziente?.toString() ?: "")
+        }
+
+        container.addView(weightInput)
+        container.addView(heightInput)
+        container.addView(ageInput)
+
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Dati del paziente")
+            .setView(container)
+            .setPositiveButton("Salva", null)
+            .setNegativeButton("Annulla", null)
+            .create()
+
+        dialog.setOnShowListener {
+
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener {
+
+                    val weight = weightInput.text.toString()
+                        .replace(',', '.').toDoubleOrNull()
+
+                    val height = heightInput.text.toString()
+                        .replace(',', '.').toDoubleOrNull()
+
+                    val age = ageInput.text.toString()
+                        .toIntOrNull()
+
+                    when {
+                        weight == null || weight <= 0 -> {
+                            weightInput.error = "Inserisci un peso valido"
+                        }
+
+                        height == null || height <= 0 -> {
+                            heightInput.error = "Inserisci un'altezza valida"
+                        }
+
+                        age == null || age < 0 -> {
+                            ageInput.error = "Inserisci un'età valida"
+                        }
+
+                        else -> {
+                            pesoPaziente = weight
+                            altezzaPaziente = height
+                            etaPaziente = age
+
+                            findViewById<Button>(R.id.btnDatipaziente).text =
+                                "Peso: ${weight} kg"
+
+                            dialog.dismiss()
+                        }
+                    }
+                }
+        }
+
+        dialog.show()
+    }
+
 }
