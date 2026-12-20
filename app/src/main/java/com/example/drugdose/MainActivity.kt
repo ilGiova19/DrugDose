@@ -45,6 +45,22 @@ class MainActivity : AppCompatActivity() {
     private var altezzaPaziente: Double? = null
     private var etaPaziente: Int? = null
 
+    private var selectedFormula: String? = null
+
+    private val formulas = mapOf(
+        "Ivermectina" to
+                "Dose per peso (µg/kg)",
+
+        "Farmaco B" to
+                "Dose per superficie corporea (mg/m²)",
+
+        "Farmaco C" to
+                "Dose fissa",
+
+        "Farmaco D" to
+                "Dose per fasce di peso"
+    )
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -76,10 +92,16 @@ class MainActivity : AppCompatActivity() {
             selezionaIndicazione()
         }
 
-        val btnPatientData = findViewById<Button>(R.id.btnDatipaziente)
+        val btnDatiPaziente = findViewById<Button>(R.id.btnDatipaziente)
 
-        btnPatientData.setOnClickListener {
+        btnDatiPaziente.setOnClickListener {
             mostraDatiPaziente()
+        }
+
+        val btnFormula = findViewById<Button>(R.id.btnFormula)
+
+        btnFormula.setOnClickListener {
+            showFormulaDialog()
         }
 
 
@@ -222,5 +244,45 @@ class MainActivity : AppCompatActivity() {
 
         dialog.show()
     }
+
+
+    private fun showFormulaDialog() {
+
+        if (farmacoSelezionato == null || indicazioneSelezionata == null) {
+            AlertDialog.Builder(this)
+                .setTitle("Attenzione")
+                .setMessage(
+                    "Seleziona prima un farmaco e un'indicazione clinica."
+                )
+                .setPositiveButton("OK", null)
+                .show()
+            return
+        }
+
+        val formula = formulas[farmacoSelezionato] ?: "Formula non disponibile"
+
+        selectedFormula = formula
+
+        val message = """
+        Farmaco: $farmacoSelezionato
+
+        Indicazione: $indicazioneSelezionata
+
+        Formula:
+        $formula
+
+        Vincoli:
+        - Inserire valori validi.
+        - Utilizzare le unità di misura corrette.
+        - Verificare i limiti previsti dalla regola terapeutica.
+    """.trimIndent()
+
+        AlertDialog.Builder(this)
+            .setTitle("Formula e vincoli")
+            .setMessage(message)
+            .setPositiveButton("OK", null)
+            .show()
+    }
+
 
 }
