@@ -9,6 +9,7 @@ import android.widget.Button
 import androidx.appcompat.app.AlertDialog
 
 import com.example.drugdose.DrugRepository
+import com.example.drugdose.CalcolatoreDose
 
 class MainActivity : AppCompatActivity() {
 
@@ -27,6 +28,9 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var drugRepository: DrugRepository
     private var doseRules: List<DoseRule> = emptyList()
+
+
+    private val doseCalculator = CalcolatoreDose()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -330,40 +334,118 @@ class MainActivity : AppCompatActivity() {
 
     private fun calculateDose() {
 
-        when {
-            farmacoSelezionato == null -> {
-                showMessage(
-                    "Attenzione",
-                    "Seleziona prima un farmaco."
-                )
-            }
-
-            indicazioneSelezionata == null -> {
-                showMessage(
-                    "Attenzione",
-                    "Seleziona prima un'indicazione clinica."
-                )
-            }
-
-            pesoPaziente == null ||
-                    altezzaPaziente == null ||
-                    etaPaziente == null -> {
-                showMessage(
-                    "Attenzione",
-                    "Inserisci prima tutti i dati del paziente."
-                )
-            }
-
-            else -> {
-                showMessage(
-                    "Calcolo non disponibile",
-                    "Il farmaco selezionato è $farmacoSelezionato.\n\n" +
-                            "La regola numerica di dosaggio non è ancora configurata. " +
-                            "Sarà necessario caricare una regola verificata prima " +
-                            "di poter calcolare la dose."
-                )
-            }
+        if (farmacoSelezionato == null || indicazioneSelezionata == null) {
+            showMessage(
+                "Attenzione",
+                "Seleziona un farmaco e un'indicazione clinica."
+            )
+            return
         }
+
+        if (pesoPaziente == null ||
+            altezzaPaziente == null ||
+            etaPaziente == null
+        ) {
+            showMessage(
+                "Attenzione",
+                "Inserisci tutti i dati del paziente."
+            )
+            return
+        }
+
+        val rule = doseRules.firstOrNull {
+            it.drugName == farmacoSelezionato &&
+                    it.indication == indicazioneSelezionata
+        }
+
+        if (rule == null) {
+            showMessage(
+                "Errore",
+                "Non è stata trovata una regola di dosaggio."
+            )
+            return
+        }
+
+        // Controllo del peso minimo
+        if (rule.minWeight != null &&
+            pesoPaziente!! < rule.minWeight
+        ) {
+            showMessage(
+                "Peso non valido",
+                "Il peso inserito è inferiore al minimo previsto dalla regola."
+            )
+            return
+        }
+
+// Controllo dell'età minima
+        if (rule.minAge != null &&
+            etaPaziente!! < rule.minAge
+        ) {
+            showMessage(
+                "Età non valida",
+                "L'età inserita è inferiore al minimo previsto dalla regola."
+            )
+            return
+        }
+
+// Controllo dell'età massima
+        if (rule.maxAge != null &&
+            etaPaziente!! > rule.maxAge
+        ) {
+            showMessage(
+                "Età non valida",
+                "L'età inserita supera il massimo previsto dalla regola."
+            )
+            return
+        }
+
+        if (rule.doseValue == null) {
+            showMessage(
+                "Dosaggio non disponibile",
+                "La regola selezionata non contiene ancora " +
+                        "un valore numerico verificato."
+            )
+            return
+        }
+
+        val result = doseCalculator.calculate(
+            rule = rule,
+            weight = pesoPaziente!!,
+            height = altezzaPaziente!!
+        )
+
+        if (result == null) {
+            showMessage(
+                "Calcolo non disponibile",
+                "Questa tipologia di formula non è ancora supportata."
+            )
+            return
+        }
+
+        if (rule.minDose != null && result < rule.minDose) {
+            showMessage(
+                "Attenzione",
+                "Il risultato è inferiore al limite minimo previsto dalla regola."
+            )
+            return
+        }
+
+        if (rule.maxDose != null && result > rule.maxDose) {
+            showMessage(
+                "Attenzione",
+                "Il risultato supera il limite massimo previsto dalla regola."
+            )
+            return
+        }
+
+        showMessage(
+            "Risultato del calcolo",
+            "Farmaco: ${rule.drugName}\n" +
+                    "Indicazione: ${rule.indication}\n" +
+                    "Risultato matematico: $result ${rule.unit}\n\n" +
+                    "Questo risultato è sperimentale e non costituisce " +
+                    "una raccomandazione terapeutica."
+        )
     }
 
     private fun showMessage(title: String, message: String) {

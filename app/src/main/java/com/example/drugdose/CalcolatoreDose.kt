@@ -1,6 +1,8 @@
 package com.example.drugdose
 
 import kotlin.math.sqrt
+import com.example.drugdose.DoseRule
+import com.example.drugdose.DoseType
 
 class CalcolatoreDose {
     // Calcolo della superficie corporea (BSA)
@@ -49,6 +51,36 @@ class CalcolatoreDose {
         }
 
         return selectedRange?.dose
+    }
+
+
+    fun calculate(
+        rule: DoseRule,
+        weight: Double,
+        height: Double
+    ): Double? {
+
+        val doseValue = rule.doseValue ?: return null
+
+        return when (rule.doseType) {
+
+            DoseType.PER_KG -> {
+                calculatePerKg(doseValue, weight)
+            }
+
+            DoseType.PER_M2 -> {
+                val bsa = calculateBSA(weight, height)
+                calculatePerM2(doseValue, bsa)
+            }
+
+            DoseType.FIXED -> {
+                calculateFixed(doseValue)
+            }
+
+            DoseType.WEIGHT_RANGE -> {
+                null
+            }
+        }
     }
 }
 
