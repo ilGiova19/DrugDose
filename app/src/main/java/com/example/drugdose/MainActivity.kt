@@ -14,32 +14,6 @@ class MainActivity : AppCompatActivity() {
 
     private var farmacoSelezionato: String? = null
 
-
-    private val farmaci = arrayOf(
-        "Ivermectina",
-        "Farmaco B",
-        "Farmaco C",
-        "Farmaco D"
-    )
-
-    // Indicazioni cliniche associate ai farmaci
-    private val indicazioni = mapOf(
-        "Ivermectina" to arrayOf(
-            "Scabbia"
-        ),
-        "Farmaco B" to arrayOf(
-            "Indicazione B1",
-            "Indicazione B2"
-        ),
-        "Farmaco C" to arrayOf(
-            "Indicazione C1"
-        ),
-        "Farmaco D" to arrayOf(
-            "Indicazione D1",
-            "Indicazione D2"
-        )
-    )
-
     private var indicazioneSelezionata: String? = null
 
 
@@ -49,19 +23,7 @@ class MainActivity : AppCompatActivity() {
 
     private var selectedFormula: String? = null
 
-    private val formulas = mapOf(
-        "Ivermectina" to
-                "Dose per peso (µg/kg)",
 
-        "Farmaco B" to
-                "Dose per superficie corporea (mg/m²)",
-
-        "Farmaco C" to
-                "Dose fissa",
-
-        "Farmaco D" to
-                "Dose per fasce di peso"
-    )
 
     private lateinit var drugRepository: DrugRepository
     private var doseRules: List<DoseRule> = emptyList()
@@ -140,19 +102,35 @@ class MainActivity : AppCompatActivity() {
 
     private fun selezionaFarmaco() {
 
+        val availableDrugs = doseRules
+            .map { it.drugName }
+            .distinct()
+            .toTypedArray()
+
+        if (availableDrugs.isEmpty()) {
+            showMessage(
+                "Attenzione",
+                "Nessun farmaco disponibile."
+            )
+            return
+        }
+
         AlertDialog.Builder(this)
             .setTitle("Seleziona farmaco")
-            .setSingleChoiceItems(farmaci, -1) { dialog, which ->
+            .setSingleChoiceItems(availableDrugs, -1) { dialog, which ->
 
-                farmacoSelezionato = farmaci[which]
+                farmacoSelezionato = availableDrugs[which]
 
                 indicazioneSelezionata = null
+                selectedFormula = null
+
+                findViewById<Button>(R.id.btnSelezionaFarmaco).text = farmacoSelezionato
 
                 findViewById<Button>(R.id.btnIndicazione).text =
                     "Indicazione clinica"
 
-                findViewById<Button>(R.id.btnSelezionaFarmaco).text =
-                    farmacoSelezionato
+                findViewById<Button>(R.id.btnFormula).text =
+                    "Formula e vincoli"
 
                 dialog.dismiss()
             }
@@ -163,17 +141,24 @@ class MainActivity : AppCompatActivity() {
     private fun selezionaIndicazione() {
 
         if (farmacoSelezionato == null) {
-            AlertDialog.Builder(this)
-                .setTitle("Attenzione")
-                .setMessage("Seleziona prima un farmaco.")
-                .setPositiveButton("OK", null)
-                .show()
+            showMessage(
+                "Attenzione",
+                "Seleziona prima un farmaco."
+            )
             return
         }
 
-        val availableIndications = indicazioni[farmacoSelezionato]
+        val availableIndications = doseRules
+            .filter { it.drugName == farmacoSelezionato }
+            .map { it.indication }
+            .distinct()
+            .toTypedArray()
 
-        if (availableIndications.isNullOrEmpty()) {
+        if (availableIndications.isEmpty()) {
+            showMessage(
+                "Attenzione",
+                "Nessuna indicazione disponibile."
+            )
             return
         }
 
@@ -183,8 +168,12 @@ class MainActivity : AppCompatActivity() {
 
                 indicazioneSelezionata = availableIndications[which]
 
-                findViewById<Button>(R.id.btnIndicazione).text =
-                    indicazioneSelezionata
+                findViewById<Button>(R.id.btnIndicazione).text = indicazioneSelezionata
+
+                selectedFormula = null
+
+                findViewById<Button>(R.id.btnFormula).text =
+                    "Formula e vincoli"
 
                 dialog.dismiss()
             }
@@ -280,32 +269,55 @@ class MainActivity : AppCompatActivity() {
     private fun showFormulaDialog() {
 
         if (farmacoSelezionato == null || indicazioneSelezionata == null) {
-            AlertDialog.Builder(this)
-                .setTitle("Attenzione")
-                .setMessage(
-                    "Seleziona prima un farmaco e un'indicazione clinica."
-                )
-                .setPositiveButton("OK", null)
-                .show()
+            showMessage(
+                "Attenzione",
+                "Seleziona prima un farmaco e un'indicazione clinica."
+            )
             return
         }
 
-        val formula = formulas[farmacoSelezionato] ?: "Formula non disponibile"
+        val rule = doseRules.firstOrNull {
+            it.drugName == farmacoSelezionato &&
+                    it.indication == indicazioneSelezionata
+        }
 
-        selectedFormula = formula
+        if (rule == null) {
+            showMessage(
+                "Errore",
+                "Regola di dosaggio non trovata."
+            )
+            return
+        }
+
+        selectedFormula = when (rule.doseType) {
+            DoseType.PER_KG -> "Dose per peso"
+            DoseType.PER_M2 -> "Dose per superficie corporea"
+            DoseType.FIXED -> "Dose fissa"
+            DoseType.WEIGHT_RANGE -> "Dose per fasce di peso"
+        }
 
         val message = """
-        Farmaco: $farmacoSelezionato
+        Farmaco: ${rule.drugName}
 
-        Indicazione: $indicazioneSelezionata
+        Indicazione: ${rule.indication}
 
-        Formula:
-        $formula
+        Formula: $selectedFormula
 
-        Vincoli:
-        - Inserire valori validi.
-        - Utilizzare le unità di misura corrette.
-        - Verificare i limiti previsti dalla regola terapeutica.
+        Unità: ${rule.unit}
+
+        Dose: ${rule.doseValue ?: "Non configurata"}
+
+        Peso minimo: ${rule.minWeight ?: "Non specificato"} kg
+
+        Età minima: ${rule.minAge ?: "Non specificata"}
+
+        Età massima: ${rule.maxAge ?: "Non specificata"}
+
+        Avvertenze:
+        ${rule.warnings.joinToString("\n")}
+
+        Fonte:
+        ${rule.source}
     """.trimIndent()
 
         AlertDialog.Builder(this)
