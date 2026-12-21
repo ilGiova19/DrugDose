@@ -1,0 +1,23 @@
+package com.example.drugdose
+
+enum class DoseType {
+    PER_KG,
+    PER_M2,
+    FIXED,
+    WEIGHT_RANGE
+}
+
+data class DoseRule(
+    val drugName: String,
+    val indication: String,
+    val doseType: DoseType,
+    val doseValue: Double? = null,
+    val unit: String,
+    val minDose: Double? = null,
+    val maxDose: Double? = null,
+    val minWeight: Double? = null,
+    val minAge: Int? = null,
+    val maxAge: Int? = null,
+    val warnings: List<String> = emptyList(),
+    val source: String
+)

@@ -8,6 +8,8 @@ import androidx.core.view.WindowInsetsCompat
 import android.widget.Button
 import androidx.appcompat.app.AlertDialog
 
+import com.example.drugdose.DrugRepository
+
 class MainActivity : AppCompatActivity() {
 
     private var farmacoSelezionato: String? = null
@@ -61,11 +63,34 @@ class MainActivity : AppCompatActivity() {
                 "Dose per fasce di peso"
     )
 
+    private lateinit var drugRepository: DrugRepository
+    private var doseRules: List<DoseRule> = emptyList()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+
+        drugRepository = DrugRepository(this)
+
+        try {
+            doseRules = drugRepository.loadDoseRules()
+
+            showMessage(
+                "Caricamento completato",
+                "Regole caricate: ${doseRules.size}\n\n" +
+                        doseRules.joinToString("\n") {
+                            "${it.drugName} - ${it.indication}"
+                        }
+            )
+
+        } catch (e: Exception) {
+            showMessage(
+                "Errore",
+                "Impossibile caricare il JSON:\n${e.message}"
+            )
+        }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())

@@ -1,0 +1,24 @@
+{
+  "drugs": [
+    {
+      "name": "Ivermectina",
+      "indications": [
+        {
+          "name": "Scabbia",
+          "doseType": "PER_KG",
+          "doseValue": null,
+          "unit": "µg/kg",
+          "minDose": null,
+          "maxDose": null,
+          "minWeight": null,
+          "minAge": null,
+          "maxAge": null,
+          "warnings": [
+            "Regola di dosaggio da verificare prima dell'utilizzo."
+          ],
+          "source": "Fonte clinica da inserire"
+        }
+      ]
+    }
+  ]
+}
