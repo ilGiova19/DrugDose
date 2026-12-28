@@ -1,3 +1,4 @@
+
 package com.example.drugdose
 
 enum class DoseType {
@@ -13,11 +14,14 @@ data class DoseRule(
     val doseType: DoseType,
     val doseValue: Double? = null,
     val unit: String,
+    val resultUnit: String,
     val minDose: Double? = null,
     val maxDose: Double? = null,
     val minWeight: Double? = null,
     val minAge: Int? = null,
     val maxAge: Int? = null,
+    val frequency: String? = null,
+    val duration: String? = null,
     val warnings: List<String> = emptyList(),
     val source: String
 )

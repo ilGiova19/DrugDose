@@ -459,17 +459,20 @@ class MainActivity : AppCompatActivity() {
 
         val resultMessage = """
         Farmaco: ${rule.drugName}
-    
+        
         Indicazione: ${rule.indication}
-    
-        Risultato matematico: $result ${rule.unit}
-    
+        
+        Risultato matematico: $result ${rule.resultUnit}
+        
+        Frequenza: ${rule.frequency ?: "Non specificata"}
+        Durata: ${rule.duration ?: "Non specificata"}
+        
         Avvertenze:
         $warningsText
-    
+        
         Fonte:
         ${rule.source}
-    
+        
         ATTENZIONE:
         Questo risultato è sperimentale e non costituisce
         una raccomandazione terapeutica.

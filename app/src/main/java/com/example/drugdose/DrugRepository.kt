@@ -50,6 +50,7 @@ class DrugRepository(private val context: Context) {
                         indication.getDouble("doseValue")
                     },
                     unit = indication.getString("unit"),
+                    resultUnit = indication.getString("resultUnit"),
                     minDose = if (indication.isNull("minDose")) null
                     else indication.getDouble("minDose"),
                     maxDose = if (indication.isNull("maxDose")) null
@@ -60,6 +61,17 @@ class DrugRepository(private val context: Context) {
                     else indication.getInt("minAge"),
                     maxAge = if (indication.isNull("maxAge")) null
                     else indication.getInt("maxAge"),
+                    frequency = if (indication.isNull("frequency")) {
+                        null
+                    } else {
+                        indication.getString("frequency")
+                    },
+
+                    duration = if (indication.isNull("duration")) {
+                        null
+                    } else {
+                        indication.getString("duration")
+                    },
                     warnings = warnings,
                     source = indication.getString("source")
                 )
