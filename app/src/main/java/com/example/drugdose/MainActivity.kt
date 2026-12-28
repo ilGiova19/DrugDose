@@ -422,30 +422,60 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        if (rule.minDose != null && result < rule.minDose) {
-            showMessage(
-                "Attenzione",
-                "Il risultato è inferiore al limite minimo previsto dalla regola."
-            )
-            return
+        // Individua l'unità corretta da utilizzare per il controllo
+        val valueToCheck = when (rule.doseType) {
+
+            DoseType.PER_KG,
+            DoseType.PER_M2 -> rule.doseValue
+
+            DoseType.FIXED,
+            DoseType.WEIGHT_RANGE -> result
         }
 
-        if (rule.maxDose != null && result > rule.maxDose) {
-            showMessage(
-                "Attenzione",
-                "Il risultato supera il limite massimo previsto dalla regola."
-            )
-            return
+        if (valueToCheck != null) {
+
+            if (rule.minDose != null && valueToCheck < rule.minDose) {
+                showMessage(
+                    "Attenzione",
+                    "Il valore della dose è inferiore al limite minimo previsto."
+                )
+                return
+            }
+
+            if (rule.maxDose != null && valueToCheck > rule.maxDose) {
+                showMessage(
+                    "Attenzione",
+                    "Il valore della dose supera il limite massimo previsto."
+                )
+                return
+            }
         }
 
-        showMessage(
-            "Risultato del calcolo",
-            "Farmaco: ${rule.drugName}\n" +
-                    "Indicazione: ${rule.indication}\n" +
-                    "Risultato matematico: $result ${rule.unit}\n\n" +
-                    "Questo risultato è sperimentale e non costituisce " +
-                    "una raccomandazione terapeutica."
-        )
+        val warningsText = if (rule.warnings.isNotEmpty()) {
+            rule.warnings.joinToString("\n") { "- $it" }
+        } else {
+            "Nessuna avvertenza configurata."
+        }
+
+        val resultMessage = """
+        Farmaco: ${rule.drugName}
+    
+        Indicazione: ${rule.indication}
+    
+        Risultato matematico: $result ${rule.unit}
+    
+        Avvertenze:
+        $warningsText
+    
+        Fonte:
+        ${rule.source}
+    
+        ATTENZIONE:
+        Questo risultato è sperimentale e non costituisce
+        una raccomandazione terapeutica.
+        """.trimIndent()
+
+        showMessage("Risultato del calcolo", resultMessage)
     }
 
     private fun showMessage(title: String, message: String) {

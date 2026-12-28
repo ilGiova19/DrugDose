@@ -6,17 +6,144 @@
         {
           "name": "Scabbia",
           "doseType": "PER_KG",
-          "doseValue": null,
+          "doseValue": 200,
           "unit": "µg/kg",
+          "minDose": null,
+          "maxDose": null,
+          "minWeight": 15,
+          "minAge": null,
+          "maxAge": null,
+          "frequency": "Dose singola",
+          "duration": null,
+          "warnings": [
+            "Peso inferiore a 15 kg: sicurezza non stabilita.",
+            "La ripetizione della dose dipende dalla situazione clinica.",
+            "Valutare gravidanza e allattamento.",
+            "Controindicata in caso di ipersensibilità al principio attivo."
+          ],
+          "source": "Iverscab 3 mg - RCP, paragrafi 4.1-4.3"
+        }
+      ]
+    },
+    {
+      "name": "Isotretinoina",
+      "indications": [
+        {
+          "name": "Acne grave",
+          "doseType": "PER_KG",
+          "doseValue": 0.5,
+          "unit": "mg/kg/die",
+          "minDose": 0.5,
+          "maxDose": 1.0,
+          "minWeight": null,
+          "minAge": null,
+          "maxAge": null,
+          "frequency": "Una o due somministrazioni giornaliere secondo RCP",
+          "duration": null,
+          "warnings": [
+            "Farmaco altamente teratogeno.",
+            "Richiede un programma di prevenzione della gravidanza.",
+            "Necessario monitoraggio medico.",
+            "Controllare funzionalità epatica e lipidi.",
+            "Non utilizzare senza prescrizione specialistica."
+          ],
+          "source": "RCP Aisoskin - Posologia e avvertenze"
+        }
+      ]
+    },
+    {
+      "name": "Terbinafina",
+      "indications": [
+        {
+          "name": "Onicomicosi e micosi cutanee",
+          "doseType": "FIXED",
+          "doseValue": 250,
+          "unit": "mg/die",
+          "minDose": null,
+          "maxDose": null,
+          "minWeight": null,
+          "minAge": null,
+          "maxAge": null,
+          "frequency": "Una volta al giorno",
+          "duration": null,
+          "warnings": [
+            "Controllare la funzionalità epatica.",
+            "Controindicata in caso di epatopatia cronica o attiva secondo RCP.",
+            "La durata dipende dal tipo e dalla sede dell'infezione.",
+            "Utilizzare sotto controllo medico."
+          ],
+          "source": "RCP Terbinafina TecniGen - Posologia e avvertenze"
+        }
+      ]
+    },
+    {
+      "name": "Aciclovir",
+      "indications": [
+        {
+          "name": "Herpes simplex",
+          "doseType": "FIXED",
+          "doseValue": 200,
+          "unit": "mg",
+          "minDose": null,
+          "maxDose": null,
+          "minWeight": null,
+          "minAge": null,
+          "maxAge": null,
+          "frequency": "5 somministrazioni giornaliere",
+          "duration": "5 giorni",
+          "warnings": [
+            "Adattare la posologia in caso di insufficienza renale.",
+            "Garantire un'adeguata idratazione.",
+            "La posologia dipende dall'indicazione clinica.",
+            "Utilizzare sotto controllo medico."
+          ],
+          "source": "RCP Aciclovir EG - Posologia"
+        }
+      ]
+    },
+    {
+      "name": "Doxiciclina",
+      "indications": [
+        {
+          "name": "Acne",
+          "doseType": "FIXED",
+          "doseValue": null,
+          "unit": "mg",
           "minDose": null,
           "maxDose": null,
           "minWeight": null,
           "minAge": null,
           "maxAge": null,
           "warnings": [
-            "Regola di dosaggio da verificare prima dell'utilizzo."
+            "Verificare il RCP della specifica formulazione.",
+            "Attenzione alla fotosensibilità.",
+            "Non utilizzare in gravidanza.",
+            "Valutare le restrizioni pediatriche."
           ],
-          "source": "Fonte clinica da inserire"
+          "source": "Da documentare: RCP specifico"
+        }
+      ]
+    },
+    {
+      "name": "Prednisone",
+      "indications": [
+        {
+          "name": "Patologie infiammatorie dermatologiche",
+          "doseType": "FIXED",
+          "doseValue": null,
+          "unit": "mg",
+          "minDose": null,
+          "maxDose": null,
+          "minWeight": null,
+          "minAge": null,
+          "maxAge": null,
+          "warnings": [
+            "La posologia dipende dalla patologia e dalla gravità.",
+            "Non sospendere bruscamente dopo trattamenti prolungati.",
+            "Valutare controindicazioni e interazioni.",
+            "Utilizzare sotto controllo medico."
+          ],
+          "source": "Da documentare: RCP specifico"
         }
       ]
     }
