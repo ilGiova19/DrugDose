@@ -1,15 +1,19 @@
+
 package com.example.drugdose
 
 import kotlin.math.sqrt
-import com.example.drugdose.DoseRule
-import com.example.drugdose.DoseType
 
 class CalcolatoreDose {
+
     // Calcolo della superficie corporea (BSA)
     fun calculateBSA(
         weight: Double,
         height: Double
-    ): Double {
+    ): Double? {
+
+        if (weight <= 0 || height <= 0) {
+            return null
+        }
 
         return sqrt((weight * height) / 3600.0)
     }
@@ -18,7 +22,11 @@ class CalcolatoreDose {
     fun calculatePerKg(
         dosePerKg: Double,
         weight: Double
-    ): Double {
+    ): Double? {
+
+        if (weight <= 0) {
+            return null
+        }
 
         return dosePerKg * weight
     }
@@ -27,7 +35,11 @@ class CalcolatoreDose {
     fun calculatePerM2(
         dosePerM2: Double,
         bsa: Double
-    ): Double {
+    ): Double? {
+
+        if (bsa <= 0) {
+            return null
+        }
 
         return dosePerM2 * bsa
     }
@@ -45,6 +57,7 @@ class CalcolatoreDose {
         weight: Double,
         ranges: List<WeightRange>
     ): Double? {
+        if (weight <= 0) return null
 
         val selectedRange = ranges.firstOrNull {
             weight >= it.minWeight && weight < it.maxWeight
@@ -53,33 +66,45 @@ class CalcolatoreDose {
         return selectedRange?.dose
     }
 
-
+    // Metodo principale di calcolo
     fun calculate(
         rule: DoseRule,
         weight: Double,
         height: Double
     ): Double? {
 
-        val doseValue = rule.doseValue ?: return null
+        val doseValue = rule.doseValue
 
         return when (rule.doseType) {
 
             DoseType.PER_KG -> {
-                calculatePerKg(doseValue, weight)
+                calculatePerKg(
+                    doseValue ?: return null,
+                    weight
+                )
             }
 
             DoseType.PER_M2 -> {
+
                 val bsa = calculateBSA(weight, height)
-                calculatePerM2(doseValue, bsa)
+                    ?: return null
+
+                calculatePerM2(
+                    doseValue ?: return null,
+                    bsa
+                )
             }
 
             DoseType.FIXED -> {
-                calculateFixed(doseValue)
+                calculateFixed(
+                    doseValue ?: return null
+                )
             }
 
-            DoseType.WEIGHT_RANGE -> {
-                null
-            }
+            DoseType.WEIGHT_RANGE -> calculateWeightRange(
+                weight = weight,
+                ranges = rule.weightRanges
+            )
         }
     }
 }
@@ -90,4 +115,3 @@ data class WeightRange(
     val maxWeight: Double,
     val dose: Double
 )
-

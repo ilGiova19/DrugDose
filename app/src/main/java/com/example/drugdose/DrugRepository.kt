@@ -5,6 +5,7 @@ import android.content.Context
 import com.example.drugdose.R
 import com.example.drugdose.DoseRule
 import com.example.drugdose.DoseType
+import com.example.drugdose.WeightRange
 import org.json.JSONObject
 
 class DrugRepository(private val context: Context) {
@@ -31,6 +32,7 @@ class DrugRepository(private val context: Context) {
 
                 val indication = indications.getJSONObject(j)
 
+                // Lettura degli avvisi
                 val warnings = mutableListOf<String>()
                 val warningsArray = indication.getJSONArray("warnings")
 
@@ -38,6 +40,24 @@ class DrugRepository(private val context: Context) {
                     warnings.add(warningsArray.getString(k))
                 }
 
+                // Lettura delle fasce di peso
+                val weightRanges = mutableListOf<WeightRange>()
+                val weightRangesArray = indication.getJSONArray("weightRanges")
+
+                for (k in 0 until weightRangesArray.length()) {
+
+                    val range = weightRangesArray.getJSONObject(k)
+
+                    val weightRange = WeightRange(
+                        minWeight = range.getDouble("minWeight"),
+                        maxWeight = range.getDouble("maxWeight"),
+                        dose = range.getDouble("dose")
+                    )
+
+                    weightRanges.add(weightRange)
+                }
+
+                // Creazione della regola
                 val rule = DoseRule(
                     drugName = drugName,
                     indication = indication.getString("name"),
@@ -51,22 +71,38 @@ class DrugRepository(private val context: Context) {
                     },
                     unit = indication.getString("unit"),
                     resultUnit = indication.getString("resultUnit"),
-                    minDose = if (indication.isNull("minDose")) null
-                    else indication.getDouble("minDose"),
-                    maxDose = if (indication.isNull("maxDose")) null
-                    else indication.getDouble("maxDose"),
-                    minWeight = if (indication.isNull("minWeight")) null
-                    else indication.getDouble("minWeight"),
-                    minAge = if (indication.isNull("minAge")) null
-                    else indication.getInt("minAge"),
-                    maxAge = if (indication.isNull("maxAge")) null
-                    else indication.getInt("maxAge"),
+                    minDose = if (indication.isNull("minDose")) {
+                        null
+                    } else {
+                        indication.getDouble("minDose")
+                    },
+                    maxDose = if (indication.isNull("maxDose")) {
+                        null
+                    } else {
+                        indication.getDouble("maxDose")
+                    },
+                    doseLimitsUnit = indication.getString("doseLimitsUnit"),
+                    weightRanges = weightRanges,
+                    minWeight = if (indication.isNull("minWeight")) {
+                        null
+                    } else {
+                        indication.getDouble("minWeight")
+                    },
+                    minAge = if (indication.isNull("minAge")) {
+                        null
+                    } else {
+                        indication.getInt("minAge")
+                    },
+                    maxAge = if (indication.isNull("maxAge")) {
+                        null
+                    } else {
+                        indication.getInt("maxAge")
+                    },
                     frequency = if (indication.isNull("frequency")) {
                         null
                     } else {
                         indication.getString("frequency")
                     },
-
                     duration = if (indication.isNull("duration")) {
                         null
                     } else {

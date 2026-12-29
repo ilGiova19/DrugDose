@@ -342,15 +342,44 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        if (pesoPaziente == null ||
-            altezzaPaziente == null ||
-            etaPaziente == null
-        ) {
-            showMessage(
-                "Attenzione",
-                "Inserisci tutti i dati del paziente."
-            )
-            return
+        // Verifica dei dati richiesti dalla formula
+        when (doseRules.firstOrNull {
+            it.drugName == farmacoSelezionato &&
+                    it.indication == indicazioneSelezionata
+        }?.doseType) {
+
+            DoseType.PER_KG -> {
+                if (pesoPaziente == null) {
+                    showMessage("Attenzione", "Inserisci il peso del paziente.")
+                    return
+                }
+            }
+
+            DoseType.PER_M2 -> {
+                if (pesoPaziente == null || altezzaPaziente == null) {
+                    showMessage(
+                        "Attenzione",
+                        "Inserisci peso e altezza del paziente."
+                    )
+                    return
+                }
+            }
+
+            DoseType.WEIGHT_RANGE -> {
+                if (pesoPaziente == null) {
+                    showMessage("Attenzione", "Inserisci il peso del paziente.")
+                    return
+                }
+            }
+
+            DoseType.FIXED -> {
+                // Non servono peso e altezza per una dose fissa.
+            }
+
+            null -> {
+                showMessage("Errore", "Regola di dosaggio non trovata.")
+                return
+            }
         }
 
         val rule = doseRules.firstOrNull {
@@ -377,26 +406,32 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-// Controllo dell'età minima
-        if (rule.minAge != null &&
-            etaPaziente!! < rule.minAge
-        ) {
-            showMessage(
-                "Età non valida",
-                "L'età inserita è inferiore al minimo previsto dalla regola."
-            )
-            return
-        }
+// Controllo dei limiti di età
+        if (rule.minAge != null || rule.maxAge != null) {
 
-// Controllo dell'età massima
-        if (rule.maxAge != null &&
-            etaPaziente!! > rule.maxAge
-        ) {
-            showMessage(
-                "Età non valida",
-                "L'età inserita supera il massimo previsto dalla regola."
-            )
-            return
+            if (etaPaziente == null) {
+                showMessage(
+                    "Attenzione",
+                    "Inserisci l'età del paziente per questa regola."
+                )
+                return
+            }
+
+            if (rule.minAge != null && etaPaziente!! < rule.minAge) {
+                showMessage(
+                    "Età non valida",
+                    "L'età inserita è inferiore al minimo previsto."
+                )
+                return
+            }
+
+            if (rule.maxAge != null && etaPaziente!! > rule.maxAge) {
+                showMessage(
+                    "Età non valida",
+                    "L'età inserita supera il massimo previsto."
+                )
+                return
+            }
         }
 
         if (rule.doseValue == null) {
@@ -410,8 +445,8 @@ class MainActivity : AppCompatActivity() {
 
         val result = doseCalculator.calculate(
             rule = rule,
-            weight = pesoPaziente!!,
-            height = altezzaPaziente!!
+            weight = pesoPaziente ?: 0.0,
+            height = altezzaPaziente ?: 0.0
         )
 
         if (result == null) {
@@ -422,34 +457,67 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        // Individua l'unità corretta da utilizzare per il controllo
-        val valueToCheck = when (rule.doseType) {
+
+        // Determina quale valore confrontare con i limiti
+        val valueToCheck: Double? = when (rule.doseType) {
 
             DoseType.PER_KG,
-            DoseType.PER_M2 -> rule.doseValue
+            DoseType.PER_M2 -> {
+                when (rule.doseLimitsUnit) {
+                    rule.unit -> rule.doseValue
+                    rule.resultUnit -> result
+                    else -> null
+                }
+            }
 
             DoseType.FIXED,
-            DoseType.WEIGHT_RANGE -> result
-        }
-
-        if (valueToCheck != null) {
-
-            if (rule.minDose != null && valueToCheck < rule.minDose) {
-                showMessage(
-                    "Attenzione",
-                    "Il valore della dose è inferiore al limite minimo previsto."
-                )
-                return
-            }
-
-            if (rule.maxDose != null && valueToCheck > rule.maxDose) {
-                showMessage(
-                    "Attenzione",
-                    "Il valore della dose supera il limite massimo previsto."
-                )
-                return
+            DoseType.WEIGHT_RANGE -> {
+                if (rule.doseLimitsUnit == rule.resultUnit ||
+                    rule.doseLimitsUnit == rule.unit
+                ) {
+                    result
+                } else {
+                    null
+                }
             }
         }
+
+        // Verifica che le unità siano compatibili
+        if (valueToCheck == null &&
+            (rule.minDose != null || rule.maxDose != null)
+        ) {
+            showMessage(
+                "Errore nelle unità di misura",
+                "Non è possibile confrontare la dose con i limiti configurati. " +
+                        "Controlla doseLimitsUnit nel JSON."
+            )
+            return
+        }
+
+        // Controllo del limite minimo
+        if (valueToCheck != null &&
+            rule.minDose != null &&
+            valueToCheck < rule.minDose
+        ) {
+            showMessage(
+                "Attenzione",
+                "Il valore calcolato è inferiore al limite minimo configurato."
+            )
+            return
+        }
+
+        // Controllo del limite massimo
+        if (valueToCheck != null &&
+            rule.maxDose != null &&
+            valueToCheck > rule.maxDose
+        ) {
+            showMessage(
+                "Attenzione",
+                "Il valore calcolato supera il limite massimo configurato."
+            )
+            return
+        }
+
 
         val warningsText = if (rule.warnings.isNotEmpty()) {
             rule.warnings.joinToString("\n") { "- $it" }
