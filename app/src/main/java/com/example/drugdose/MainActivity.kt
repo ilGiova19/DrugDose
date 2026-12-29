@@ -190,6 +190,7 @@ class MainActivity : AppCompatActivity() {
 
 
 
+
     private fun mostraDatiPaziente() {
 
         val container = android.widget.LinearLayout(this).apply {
@@ -217,9 +218,14 @@ class MainActivity : AppCompatActivity() {
             setText(etaPaziente?.toString() ?: "")
         }
 
+        val btnAzzera = android.widget.Button(this).apply {
+            text = "Azzera dati"
+        }
+
         container.addView(weightInput)
         container.addView(heightInput)
         container.addView(ageInput)
+        container.addView(btnAzzera)
 
         val dialog = AlertDialog.Builder(this)
             .setTitle("Dati del paziente")
@@ -227,6 +233,23 @@ class MainActivity : AppCompatActivity() {
             .setPositiveButton("Salva", null)
             .setNegativeButton("Annulla", null)
             .create()
+
+        btnAzzera.setOnClickListener {
+            weightInput.text.clear()
+            heightInput.text.clear()
+            ageInput.text.clear()
+
+            pesoPaziente = null
+            altezzaPaziente = null
+            etaPaziente = null
+
+            findViewById<Button>(R.id.btnDatipaziente).text =
+                "Dati paziente"
+
+            weightInput.error = null
+            heightInput.error = null
+            ageInput.error = null
+        }
 
         dialog.setOnShowListener {
 
@@ -269,8 +292,6 @@ class MainActivity : AppCompatActivity() {
                         }
 
                         else -> {
-                            // I campi vuoti vengono salvati come null.
-                            // La formula selezionata richiederà poi solo i dati necessari.
                             pesoPaziente = weight
                             altezzaPaziente = height
                             etaPaziente = age
@@ -290,6 +311,7 @@ class MainActivity : AppCompatActivity() {
 
         dialog.show()
     }
+
 
     private fun showFormulaDialog() {
 
@@ -417,14 +439,22 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Controllo del peso minimo
-        if (rule.minWeight != null &&
-            pesoPaziente!! < rule.minWeight
-        ) {
-            showMessage(
-                "Peso non valido",
-                "Il peso inserito è inferiore al minimo previsto dalla regola."
-            )
-            return
+        if (rule.minWeight != null) {
+            if (pesoPaziente == null) {
+                showMessage(
+                    "Attenzione",
+                    "Questa regola richiede l'inserimento del peso del paziente."
+                )
+                return
+            }
+
+            if (pesoPaziente!! < rule.minWeight) {
+                showMessage(
+                    "Peso non valido",
+                    "Il peso inserito è inferiore al minimo previsto dalla regola (${rule.minWeight} kg)."
+                )
+                return
+            }
         }
 
 // Controllo dei limiti di età
@@ -441,7 +471,7 @@ class MainActivity : AppCompatActivity() {
             if (rule.minAge != null && etaPaziente!! < rule.minAge) {
                 showMessage(
                     "Età non valida",
-                    "L'età inserita è inferiore al minimo previsto."
+                    "L'età minima prevista per questa regola è ${rule.minAge} anni."
                 )
                 return
             }
@@ -449,7 +479,7 @@ class MainActivity : AppCompatActivity() {
             if (rule.maxAge != null && etaPaziente!! > rule.maxAge) {
                 showMessage(
                     "Età non valida",
-                    "L'età inserita supera il massimo previsto."
+                    "L'età massima prevista per questa regola è ${rule.maxAge} anni."
                 )
                 return
             }
@@ -460,8 +490,9 @@ class MainActivity : AppCompatActivity() {
         ) {
             showMessage(
                 "Dosaggio non disponibile",
-                "La regola selezionata non contiene ancora " +
-                        "un valore numerico verificato."
+                "Per ${rule.drugName} nell'indicazione ${rule.indication} " +
+                        "non è ancora stato configurato un dosaggio numerico. " +
+                        "Consulta la fonte ufficiale prima di utilizzare questa regola."
             )
             return
         }
@@ -479,17 +510,36 @@ class MainActivity : AppCompatActivity() {
             }
 
             DoseCalculationResult.InvalidPatientData -> {
+                val messaggio = when (rule.doseType) {
+                    DoseType.PER_KG ->
+                        "Inserisci un peso valido e maggiore di zero."
+
+                    DoseType.PER_M2 ->
+                        "Inserisci peso e altezza validi e maggiori di zero."
+
+                    DoseType.WEIGHT_RANGE ->
+                        "Inserisci un peso valido e maggiore di zero."
+
+                    DoseType.FIXED ->
+                        "I dati inseriti non sono validi."
+                }
+
                 showMessage(
-                    "Dati non validi",
-                    "Inserisci peso e altezza validi per il calcolo."
+                    "Dati del paziente non validi",
+                    messaggio
                 )
                 return
             }
 
             DoseCalculationResult.WeightOutOfRange -> {
+                val intervalliDisponibili = rule.weightRanges.joinToString("\n") {
+                    "• Da ${it.minWeight} kg a ${it.maxWeight} kg"
+                }
+
                 showMessage(
                     "Peso fuori intervallo",
-                    "Il peso del paziente non rientra in nessuna fascia prevista."
+                    "Il peso inserito non rientra nelle fasce previste.\n\n" +
+                            "Intervalli disponibili:\n$intervalliDisponibili"
                 )
                 return
             }
