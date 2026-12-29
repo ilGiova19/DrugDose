@@ -3,6 +3,21 @@ package com.example.drugdose
 
 import kotlin.math.sqrt
 
+sealed class DoseCalculationResult {
+
+    data class Success(
+        val dose: Double
+    ) : DoseCalculationResult()
+
+    data object InvalidPatientData : DoseCalculationResult()
+
+    data object WeightOutOfRange : DoseCalculationResult()
+
+    data object MissingDoseValue : DoseCalculationResult()
+
+    data object UnsupportedFormula : DoseCalculationResult()
+}
+
 class CalcolatoreDose {
 
     // Calcolo della superficie corporea (BSA)
@@ -67,46 +82,72 @@ class CalcolatoreDose {
     }
 
     // Metodo principale di calcolo
+
     fun calculate(
         rule: DoseRule,
         weight: Double,
         height: Double
-    ): Double? {
+    ): DoseCalculationResult {
 
         val doseValue = rule.doseValue
 
         return when (rule.doseType) {
 
             DoseType.PER_KG -> {
-                calculatePerKg(
-                    doseValue ?: return null,
-                    weight
-                )
+                if (weight <= 0) {
+                    DoseCalculationResult.InvalidPatientData
+                } else if (doseValue == null) {
+                    DoseCalculationResult.MissingDoseValue
+                } else {
+                    DoseCalculationResult.Success(
+                        calculatePerKg(doseValue, weight)!!
+                    )
+                }
             }
 
             DoseType.PER_M2 -> {
+                if (weight <= 0 || height <= 0) {
+                    DoseCalculationResult.InvalidPatientData
+                } else if (doseValue == null) {
+                    DoseCalculationResult.MissingDoseValue
+                } else {
+                    val bsa = calculateBSA(weight, height)!!
 
-                val bsa = calculateBSA(weight, height)
-                    ?: return null
-
-                calculatePerM2(
-                    doseValue ?: return null,
-                    bsa
-                )
+                    DoseCalculationResult.Success(
+                        calculatePerM2(doseValue, bsa)!!
+                    )
+                }
             }
 
             DoseType.FIXED -> {
-                calculateFixed(
-                    doseValue ?: return null
-                )
+                if (doseValue == null) {
+                    DoseCalculationResult.MissingDoseValue
+                } else {
+                    DoseCalculationResult.Success(
+                        calculateFixed(doseValue)
+                    )
+                }
             }
 
-            DoseType.WEIGHT_RANGE -> calculateWeightRange(
-                weight = weight,
-                ranges = rule.weightRanges
-            )
+            DoseType.WEIGHT_RANGE -> {
+                if (weight <= 0) {
+                    DoseCalculationResult.InvalidPatientData
+                } else {
+                    val dose = calculateWeightRange(
+                        weight,
+                        rule.weightRanges
+                    )
+
+                    if (dose == null) {
+                        DoseCalculationResult.WeightOutOfRange
+                    } else {
+                        DoseCalculationResult.Success(dose)
+                    }
+                }
+            }
         }
     }
+
 }
 
 // Rappresenta una fascia di peso

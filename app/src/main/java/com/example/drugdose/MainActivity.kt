@@ -76,7 +76,7 @@ class MainActivity : AppCompatActivity() {
         btnSelezionaFarmaco.setOnClickListener {
             selezionaFarmaco()
         }
-        
+
         val btnIndicazione = findViewById<Button>(R.id.btnIndicazione)
 
         btnIndicazione.setOnClickListener {
@@ -195,21 +195,21 @@ class MainActivity : AppCompatActivity() {
         }
 
         val weightInput = android.widget.EditText(this).apply {
-            hint = "Peso in kg"
+            hint = "Peso in kg (facoltativo)"
             inputType = android.text.InputType.TYPE_CLASS_NUMBER or
                     android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
             setText(pesoPaziente?.toString() ?: "")
         }
 
         val heightInput = android.widget.EditText(this).apply {
-            hint = "Altezza in cm"
+            hint = "Altezza in cm (facoltativa)"
             inputType = android.text.InputType.TYPE_CLASS_NUMBER or
                     android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
             setText(altezzaPaziente?.toString() ?: "")
         }
 
         val ageInput = android.widget.EditText(this).apply {
-            hint = "Età in anni"
+            hint = "Età in anni (facoltativa)"
             inputType = android.text.InputType.TYPE_CLASS_NUMBER
             setText(etaPaziente?.toString() ?: "")
         }
@@ -230,35 +230,54 @@ class MainActivity : AppCompatActivity() {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                 .setOnClickListener {
 
-                    val weight = weightInput.text.toString()
-                        .replace(',', '.').toDoubleOrNull()
+                    val weightText = weightInput.text.toString().trim()
+                    val heightText = heightInput.text.toString().trim()
+                    val ageText = ageInput.text.toString().trim()
 
-                    val height = heightInput.text.toString()
-                        .replace(',', '.').toDoubleOrNull()
+                    val weight = if (weightText.isEmpty()) {
+                        null
+                    } else {
+                        weightText.replace(',', '.').toDoubleOrNull()
+                    }
 
-                    val age = ageInput.text.toString()
-                        .toIntOrNull()
+                    val height = if (heightText.isEmpty()) {
+                        null
+                    } else {
+                        heightText.replace(',', '.').toDoubleOrNull()
+                    }
+
+                    val age = if (ageText.isEmpty()) {
+                        null
+                    } else {
+                        ageText.toIntOrNull()
+                    }
 
                     when {
-                        weight == null || weight <= 0 -> {
+                        weightText.isNotEmpty() && (weight == null || weight <= 0) -> {
                             weightInput.error = "Inserisci un peso valido"
                         }
 
-                        height == null || height <= 0 -> {
+                        heightText.isNotEmpty() && (height == null || height <= 0) -> {
                             heightInput.error = "Inserisci un'altezza valida"
                         }
 
-                        age == null || age < 0 -> {
+                        ageText.isNotEmpty() && (age == null || age < 0) -> {
                             ageInput.error = "Inserisci un'età valida"
                         }
 
                         else -> {
+                            // I campi vuoti vengono salvati come null.
+                            // La formula selezionata richiederà poi solo i dati necessari.
                             pesoPaziente = weight
                             altezzaPaziente = height
                             etaPaziente = age
 
                             findViewById<Button>(R.id.btnDatipaziente).text =
-                                "Peso: ${weight} kg"
+                                if (weight != null) {
+                                    "Peso: ${weight} kg"
+                                } else {
+                                    "Dati paziente"
+                                }
 
                             dialog.dismiss()
                         }
@@ -268,7 +287,6 @@ class MainActivity : AppCompatActivity() {
 
         dialog.show()
     }
-
 
     private fun showFormulaDialog() {
 
@@ -434,7 +452,9 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        if (rule.doseValue == null) {
+        if (rule.doseType != DoseType.WEIGHT_RANGE &&
+            rule.doseValue == null
+        ) {
             showMessage(
                 "Dosaggio non disponibile",
                 "La regola selezionata non contiene ancora " +
@@ -449,13 +469,46 @@ class MainActivity : AppCompatActivity() {
             height = altezzaPaziente ?: 0.0
         )
 
-        if (result == null) {
-            showMessage(
-                "Calcolo non disponibile",
-                "Questa tipologia di formula non è ancora supportata."
-            )
-            return
+        when (result) {
+
+            is DoseCalculationResult.Success -> {
+                // Il calcolo è riuscito.
+            }
+
+            DoseCalculationResult.InvalidPatientData -> {
+                showMessage(
+                    "Dati non validi",
+                    "Inserisci peso e altezza validi per il calcolo."
+                )
+                return
+            }
+
+            DoseCalculationResult.WeightOutOfRange -> {
+                showMessage(
+                    "Peso fuori intervallo",
+                    "Il peso del paziente non rientra in nessuna fascia prevista."
+                )
+                return
+            }
+
+            DoseCalculationResult.MissingDoseValue -> {
+                showMessage(
+                    "Dosaggio non disponibile",
+                    "Non è stato definito un valore di dose per questa indicazione."
+                )
+                return
+            }
+
+            DoseCalculationResult.UnsupportedFormula -> {
+                showMessage(
+                    "Formula non supportata",
+                    "Questa formula non è ancora implementata."
+                )
+                return
+            }
         }
+
+        val doseResult = (result as DoseCalculationResult.Success).dose
 
 
         // Determina quale valore confrontare con i limiti
@@ -465,7 +518,7 @@ class MainActivity : AppCompatActivity() {
             DoseType.PER_M2 -> {
                 when (rule.doseLimitsUnit) {
                     rule.unit -> rule.doseValue
-                    rule.resultUnit -> result
+                    rule.resultUnit -> doseResult
                     else -> null
                 }
             }
@@ -475,7 +528,7 @@ class MainActivity : AppCompatActivity() {
                 if (rule.doseLimitsUnit == rule.resultUnit ||
                     rule.doseLimitsUnit == rule.unit
                 ) {
-                    result
+                    doseResult
                 } else {
                     null
                 }
@@ -530,8 +583,8 @@ class MainActivity : AppCompatActivity() {
         
         Indicazione: ${rule.indication}
         
-        Risultato matematico: $result ${rule.resultUnit}
         
+        Risultato matematico: $doseResult ${rule.resultUnit}
         Frequenza: ${rule.frequency ?: "Non specificata"}
         Durata: ${rule.duration ?: "Non specificata"}
         
