@@ -7,6 +7,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.widget.Button
 import androidx.appcompat.app.AlertDialog
+import android.widget.TextView
+import java.text.NumberFormat
+import java.util.Locale
 
 import com.example.drugdose.DrugRepository
 import com.example.drugdose.CalcolatoreDose
@@ -572,34 +575,55 @@ class MainActivity : AppCompatActivity() {
         }
 
 
+
+// Prepara le avvertenze
         val warningsText = if (rule.warnings.isNotEmpty()) {
-            rule.warnings.joinToString("\n") { "- $it" }
+            rule.warnings.joinToString("\n") { "• $it" }
         } else {
             "Nessuna avvertenza configurata."
         }
 
-        val resultMessage = """
-        Farmaco: ${rule.drugName}
-        
-        Indicazione: ${rule.indication}
-        
-        
-        Risultato matematico: $doseResult ${rule.resultUnit}
-        Frequenza: ${rule.frequency ?: "Non specificata"}
-        Durata: ${rule.duration ?: "Non specificata"}
-        
-        Avvertenze:
-        $warningsText
-        
-        Fonte:
-        ${rule.source}
-        
-        ATTENZIONE:
-        Questo risultato è sperimentale e non costituisce
-        una raccomandazione terapeutica.
-        """.trimIndent()
+// Carica il layout XML del risultato
+        val resultView = layoutInflater.inflate(
+            R.layout.dialog_result,
+            null
+        )
 
-        showMessage("Risultato del calcolo", resultMessage)
+// Collega i dati ai rispettivi TextView
+        resultView.findViewById<TextView>(R.id.txtDrugName).text =
+            rule.drugName
+
+        resultView.findViewById<TextView>(R.id.txtIndication).text =
+            rule.indication
+
+        val numberFormat = NumberFormat.getNumberInstance(Locale.ITALY).apply {
+            maximumFractionDigits = 6
+            minimumFractionDigits = 0
+        }
+
+        val formattedDose = numberFormat.format(doseResult)
+
+        resultView.findViewById<TextView>(R.id.txtDoseResult).text =
+            "$formattedDose ${rule.resultUnit}"
+
+        resultView.findViewById<TextView>(R.id.txtFrequency).text =
+            "Frequenza: ${rule.frequency ?: "Non specificata"}"
+
+        resultView.findViewById<TextView>(R.id.txtDuration).text =
+            "Durata: ${rule.duration ?: "Non specificata"}"
+
+        resultView.findViewById<TextView>(R.id.txtWarnings).text =
+            warningsText
+
+        resultView.findViewById<TextView>(R.id.txtSource).text =
+            rule.source
+
+// Mostra la schermata del risultato
+        AlertDialog.Builder(this)
+            .setView(resultView)
+            .setPositiveButton("Chiudi", null)
+            .show()
+
     }
 
     private fun showMessage(title: String, message: String) {
