@@ -3,32 +3,35 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:fillViewport="true"
-    android:background="#F5F5F5">
+    android:background="#F4F8F4">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="22dp"
+        android:background="#FFFFFF">
 
+        <!-- TITOLO -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Risultato del calcolo"
-            android:textSize="22sp"
+            android:textSize="23sp"
             android:textStyle="bold"
-            android:textColor="#1A1A1E"
+            android:textColor="#245C35"
             android:gravity="center"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginBottom="24dp" />
 
+        <!-- FARMACO -->
         <TextView
             android:id="@+id/txtDrugName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Farmaco"
-            android:textSize="18sp"
+            android:textSize="20sp"
             android:textStyle="bold"
-            android:textColor="#333333" />
+            android:textColor="#245C35" />
 
         <TextView
             android:id="@+id/txtIndication"
@@ -36,17 +39,19 @@
             android:layout_height="wrap_content"
             android:text="Indicazione clinica"
             android:textSize="14sp"
-            android:textColor="#666666"
-            android:layout_marginBottom="16dp" />
+            android:textColor="#777777"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="22dp" />
 
+        <!-- RISULTATO -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center"
-            android:padding="20dp"
+            android:padding="24dp"
             android:background="#E8F5E9"
-            android:layout_marginBottom="20dp">
+            android:layout_marginBottom="24dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -54,28 +59,30 @@
                 android:text="RISULTATO MATEMATICO"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                android:textColor="#388E3C" />
+                android:textColor="#388E50"
+                android:letterSpacing="0.08" />
 
             <TextView
                 android:id="@+id/txtDoseResult"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="0 mg"
-                android:textSize="30sp"
+                android:textSize="34sp"
                 android:textStyle="bold"
-                android:textColor="#1B5E20"
+                android:textColor="#245C35"
                 android:gravity="center"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="12dp" />
 
         </LinearLayout>
 
+        <!-- FREQUENZA E DURATA -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Frequenza e durata"
-            android:textSize="16sp"
+            android:textSize="17sp"
             android:textStyle="bold"
-            android:textColor="#333333" />
+            android:textColor="#245C35" />
 
         <TextView
             android:id="@+id/txtFrequency"
@@ -84,7 +91,7 @@
             android:text="Frequenza"
             android:textSize="14sp"
             android:textColor="#555555"
-            android:layout_marginTop="6dp" />
+            android:layout_marginTop="10dp" />
 
         <TextView
             android:id="@+id/txtDuration"
@@ -93,15 +100,17 @@
             android:text="Durata"
             android:textSize="14sp"
             android:textColor="#555555"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="24dp" />
 
+        <!-- AVVERTENZE -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Avvertenze"
-            android:textSize="16sp"
+            android:textSize="17sp"
             android:textStyle="bold"
-            android:textColor="#333333" />
+            android:textColor="#245C35" />
 
         <TextView
             android:id="@+id/txtWarnings"
@@ -110,16 +119,17 @@
             android:text="Avvertenze del farmaco"
             android:textSize="14sp"
             android:textColor="#555555"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="24dp" />
 
+        <!-- FONTE -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Fonte"
-            android:textSize="16sp"
+            android:text="Fonte scientifica"
+            android:textSize="17sp"
             android:textStyle="bold"
-            android:textColor="#333333" />
+            android:textColor="#245C35" />
 
         <TextView
             android:id="@+id/txtSource"
@@ -127,19 +137,20 @@
             android:layout_height="wrap_content"
             android:text="Fonte del dosaggio"
             android:textSize="13sp"
-            android:textColor="#666666"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="20dp" />
+            android:textColor="#777777"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="24dp" />
 
+        <!-- AVVISO -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="ATTENZIONE: risultato sperimentale. Non costituisce una raccomandazione terapeutica."
+            android:text="ATTENZIONE\nRisultato sperimentale. Non costituisce una raccomandazione terapeutica e non deve essere utilizzato per decidere autonomamente una terapia."
             android:textSize="12sp"
             android:textStyle="bold"
             android:textColor="#B71C1C"
             android:background="#FFEBEE"
-            android:padding="12dp" />
+            android:padding="16dp" />
 
     </LinearLayout>
 

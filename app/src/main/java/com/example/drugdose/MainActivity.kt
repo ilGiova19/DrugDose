@@ -112,7 +112,8 @@ class MainActivity : AppCompatActivity() {
         val availableDrugs = doseRules
             .map { it.drugName }
             .distinct()
-            .toTypedArray()
+            .sorted()
+            .toMutableList()
 
         if (availableDrugs.isEmpty()) {
             showMessage(
@@ -122,29 +123,97 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        AlertDialog.Builder(this)
+        val container = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(40, 20, 40, 0)
+        }
+
+        val searchInput = android.widget.EditText(this).apply {
+            hint = "Cerca un farmaco..."
+            textSize = 16f
+        }
+
+        val listView = android.widget.ListView(this).apply {
+            dividerHeight = 1
+            isVerticalScrollBarEnabled = true
+        }
+
+        val adapter = android.widget.ArrayAdapter(
+            this,
+            android.R.layout.simple_list_item_1,
+            availableDrugs
+        )
+
+        listView.adapter = adapter
+
+        container.addView(
+            searchInput,
+            android.widget.LinearLayout.LayoutParams(
+                android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        )
+
+        container.addView(
+            listView,
+            android.widget.LinearLayout.LayoutParams(
+                android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                500
+            )
+        )
+
+        val dialog = AlertDialog.Builder(this)
             .setTitle("Seleziona farmaco")
-            .setSingleChoiceItems(availableDrugs, -1) { dialog, which ->
-
-                farmacoSelezionato = availableDrugs[which]
-
-                indicazioneSelezionata = null
-                selectedFormula = null
-
-                findViewById<Button>(R.id.btnSelezionaFarmaco).text = farmacoSelezionato
-
-                findViewById<Button>(R.id.btnIndicazione).text =
-                    "Indicazione clinica"
-
-                findViewById<Button>(R.id.btnFormula).text =
-                    "Formula e vincoli"
-
-                dialog.dismiss()
-            }
+            .setView(container)
             .setNegativeButton("Annulla", null)
-            .show()
-    }
+            .create()
 
+        searchInput.addTextChangedListener(
+            object : android.text.TextWatcher {
+
+                override fun beforeTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    count: Int,
+                    after: Int
+                ) {}
+
+                override fun onTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    before: Int,
+                    count: Int
+                ) {
+                    adapter.filter.filter(s)
+                }
+
+                override fun afterTextChanged(
+                    s: android.text.Editable?
+                ) {}
+            }
+        )
+
+        listView.setOnItemClickListener { _, _, position, _ ->
+
+            farmacoSelezionato = adapter.getItem(position)
+
+            indicazioneSelezionata = null
+            selectedFormula = null
+
+            findViewById<Button>(R.id.btnSelezionaFarmaco).text =
+                farmacoSelezionato
+
+            findViewById<Button>(R.id.btnIndicazione).text =
+                "Indicazione clinica"
+
+            findViewById<Button>(R.id.btnFormula).text =
+                "Formula e vincoli"
+
+            dialog.dismiss()
+        }
+
+        dialog.show()
+    }
     private fun selezionaIndicazione() {
 
         if (farmacoSelezionato == null) {
