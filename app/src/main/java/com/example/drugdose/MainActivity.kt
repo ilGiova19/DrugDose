@@ -453,34 +453,82 @@ class MainActivity : AppCompatActivity() {
             DoseType.WEIGHT_RANGE -> "Dose per fasce di peso"
         }
 
-        val message = """
-        Farmaco: ${rule.drugName}
+        val container = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(48, 20, 48, 20)
+        }
 
-        Indicazione: ${rule.indication}
+        fun addSection(title: String, content: String) {
 
-        Formula: $selectedFormula
+            val titleView = android.widget.TextView(this).apply {
+                text = title
+                textSize = 16f
+                setTextColor(android.graphics.Color.rgb(36, 92, 53))
+                setTypeface(null, android.graphics.Typeface.BOLD)
+            }
 
-        Unità: ${rule.unit}
+            val contentView = android.widget.TextView(this).apply {
+                text = content
+                textSize = 14f
+                setTextColor(android.graphics.Color.rgb(80, 80, 80))
+                setPadding(0, 8, 0, 18)
+            }
 
-        Dose: ${rule.doseValue ?: "Non configurata"}
+            container.addView(titleView)
+            container.addView(contentView)
+        }
 
-        Peso minimo: ${rule.minWeight ?: "Non specificato"} kg
+        addSection(
+            "Farmaco e indicazione",
+            "${rule.drugName}\n${rule.indication}"
+        )
 
-        Età minima: ${rule.minAge ?: "Non specificata"}
+        addSection(
+            "Formula di calcolo",
+            selectedFormula ?: "Non specificata"
+        )
 
-        Età massima: ${rule.maxAge ?: "Non specificata"}
+        addSection(
+            "Informazioni sul dosaggio",
+            "Dose: ${rule.doseValue ?: "Non configurata"} ${rule.unit}\n" +
+                    "Unità del risultato: ${rule.resultUnit}\n" +
+                    "Dose minima: ${rule.minDose ?: "Non specificata"}\n" +
+                    "Dose massima: ${rule.maxDose ?: "Non specificata"}"
+        )
 
-        Avvertenze:
-        ${rule.warnings.joinToString("\n")}
+        addSection(
+            "Limiti del paziente",
+            "Peso minimo: ${rule.minWeight?.let { "$it kg" } ?: "Non specificato"}\n" +
+                    "Età minima: ${rule.minAge?.let { "$it anni" } ?: "Non specificata"}\n" +
+                    "Età massima: ${rule.maxAge?.let { "$it anni" } ?: "Non specificata"}"
+        )
 
-        Fonte:
-        ${rule.source}
-    """.trimIndent()
+        addSection(
+            "Frequenza e durata",
+            "Frequenza: ${rule.frequency ?: "Non specificata"}\n" +
+                    "Durata: ${rule.duration ?: "Non specificata"}"
+        )
+
+        addSection(
+            "Avvertenze",
+            rule.warnings.joinToString("\n") { "• $it" }
+                .ifBlank { "Nessuna avvertenza configurata." }
+        )
+
+        addSection(
+            "Fonte scientifica",
+            rule.source
+        )
+
+        val scrollView = android.widget.ScrollView(this).apply {
+            addView(container)
+            isFillViewport = true
+        }
 
         AlertDialog.Builder(this)
             .setTitle("Formula e vincoli")
-            .setMessage(message)
-            .setPositiveButton("OK", null)
+            .setView(scrollView)
+            .setPositiveButton("Chiudi", null)
             .show()
     }
 
