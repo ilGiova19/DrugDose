@@ -229,7 +229,8 @@ class MainActivity : AppCompatActivity() {
             .filter { it.drugName == farmacoSelezionato }
             .map { it.indication }
             .distinct()
-            .toTypedArray()
+            .sorted()
+            .toMutableList()
 
         if (availableIndications.isEmpty()) {
             showMessage(
@@ -239,23 +240,42 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        AlertDialog.Builder(this)
+        val listView = android.widget.ListView(this).apply {
+            dividerHeight = 0
+            isVerticalScrollBarEnabled = true
+        }
+
+        val adapter = object : android.widget.ArrayAdapter<String>(
+            this,
+            R.layout.item_farmaco,
+            R.id.txtDrugItem,
+            availableIndications
+        ) {}
+
+        listView.adapter = adapter
+
+        val dialog = AlertDialog.Builder(this)
             .setTitle("Seleziona indicazione clinica")
-            .setItems(availableIndications) { dialog, which ->
-
-                indicazioneSelezionata = availableIndications[which]
-
-                findViewById<Button>(R.id.btnIndicazione).text = indicazioneSelezionata
-
-                selectedFormula = null
-
-                findViewById<Button>(R.id.btnFormula).text =
-                    "Formula e vincoli"
-
-                dialog.dismiss()
-            }
+            .setView(listView)
             .setNegativeButton("Annulla", null)
-            .show()
+            .create()
+
+        listView.setOnItemClickListener { _, _, position, _ ->
+
+            indicazioneSelezionata = adapter.getItem(position)
+
+            findViewById<Button>(R.id.btnIndicazione).text =
+                indicazioneSelezionata
+
+            selectedFormula = null
+
+            findViewById<Button>(R.id.btnFormula).text =
+                "Formula e vincoli"
+
+            dialog.dismiss()
+        }
+
+        dialog.show()
     }
 
 
@@ -265,36 +285,71 @@ class MainActivity : AppCompatActivity() {
 
         val container = android.widget.LinearLayout(this).apply {
             orientation = android.widget.LinearLayout.VERTICAL
-            setPadding(50, 20, 50, 0)
+            setPadding(48, 20, 48, 10)
         }
 
-        val weightInput = android.widget.EditText(this).apply {
-            hint = "Peso in kg (facoltativo)"
-            inputType = android.text.InputType.TYPE_CLASS_NUMBER or
-                    android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
-            setText(pesoPaziente?.toString() ?: "")
+        val description = android.widget.TextView(this).apply {
+            text = "Inserisci i dati del paziente necessari per il calcolo."
+            textSize = 14f
+            setTextColor(android.graphics.Color.rgb(100, 100, 100))
+            setPadding(0, 0, 0, 24)
         }
 
-        val heightInput = android.widget.EditText(this).apply {
-            hint = "Altezza in cm (facoltativa)"
-            inputType = android.text.InputType.TYPE_CLASS_NUMBER or
-                    android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
-            setText(altezzaPaziente?.toString() ?: "")
+        fun createInput(hintText: String, value: String, integerOnly: Boolean = false): android.widget.EditText {
+            return android.widget.EditText(this).apply {
+                hint = hintText
+                textSize = 16f
+                inputType = if (integerOnly) {
+                    android.text.InputType.TYPE_CLASS_NUMBER
+                } else {
+                    android.text.InputType.TYPE_CLASS_NUMBER or
+                            android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
+                }
+                setText(value)
+                setPadding(20, 12, 20, 12)
+                backgroundTintList = android.content.res.ColorStateList.valueOf(
+                    android.graphics.Color.rgb(56, 142, 80)
+                )
+            }
         }
 
-        val ageInput = android.widget.EditText(this).apply {
-            hint = "Età in anni (facoltativa)"
-            inputType = android.text.InputType.TYPE_CLASS_NUMBER
-            setText(etaPaziente?.toString() ?: "")
-        }
+        val weightInput = createInput(
+            "Peso in kg",
+            pesoPaziente?.toString() ?: ""
+        )
+
+        val heightInput = createInput(
+            "Altezza in cm",
+            altezzaPaziente?.toString() ?: ""
+        )
+
+        val ageInput = createInput(
+            "Età in anni",
+            etaPaziente?.toString() ?: "",
+            true
+        )
 
         val btnAzzera = android.widget.Button(this).apply {
             text = "Azzera dati"
+            setTextColor(android.graphics.Color.rgb(36, 92, 53))
+            backgroundTintList = android.content.res.ColorStateList.valueOf(
+                android.graphics.Color.rgb(232, 245, 233)
+            )
         }
 
+        container.addView(description)
         container.addView(weightInput)
         container.addView(heightInput)
         container.addView(ageInput)
+
+        val space = android.view.View(this).apply {
+            layoutParams = android.widget.LinearLayout.LayoutParams(
+                1,
+                16
+            )
+        }
+
+        container.addView(space)
         container.addView(btnAzzera)
 
         val dialog = AlertDialog.Builder(this)
@@ -330,36 +385,24 @@ class MainActivity : AppCompatActivity() {
                     val heightText = heightInput.text.toString().trim()
                     val ageText = ageInput.text.toString().trim()
 
-                    val weight = if (weightText.isEmpty()) {
-                        null
-                    } else {
+                    val weight = if (weightText.isEmpty()) null else
                         weightText.replace(',', '.').toDoubleOrNull()
-                    }
 
-                    val height = if (heightText.isEmpty()) {
-                        null
-                    } else {
+                    val height = if (heightText.isEmpty()) null else
                         heightText.replace(',', '.').toDoubleOrNull()
-                    }
 
-                    val age = if (ageText.isEmpty()) {
-                        null
-                    } else {
+                    val age = if (ageText.isEmpty()) null else
                         ageText.toIntOrNull()
-                    }
 
                     when {
-                        weightText.isNotEmpty() && (weight == null || weight <= 0) -> {
+                        weightText.isNotEmpty() && (weight == null || weight <= 0) ->
                             weightInput.error = "Inserisci un peso valido"
-                        }
 
-                        heightText.isNotEmpty() && (height == null || height <= 0) -> {
+                        heightText.isNotEmpty() && (height == null || height <= 0) ->
                             heightInput.error = "Inserisci un'altezza valida"
-                        }
 
-                        ageText.isNotEmpty() && (age == null || age < 0) -> {
+                        ageText.isNotEmpty() && (age == null || age < 0) ->
                             ageInput.error = "Inserisci un'età valida"
-                        }
 
                         else -> {
                             pesoPaziente = weight
@@ -367,11 +410,8 @@ class MainActivity : AppCompatActivity() {
                             etaPaziente = age
 
                             findViewById<Button>(R.id.btnDatipaziente).text =
-                                if (weight != null) {
-                                    "Peso: ${weight} kg"
-                                } else {
-                                    "Dati paziente"
-                                }
+                                if (weight != null) "Peso: ${weight} kg"
+                                else "Dati paziente"
 
                             dialog.dismiss()
                         }
