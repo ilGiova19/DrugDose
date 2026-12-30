@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/introScreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#F4F8F4"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="DrugDose"
+        android:textSize="38sp"
+        android:textStyle="bold"
+        android:textColor="#245C35"
+        android:background="#D5EED9"
+        android:backgroundTint="#D5EED9"
+        android:outlineProvider="background"
+        android:paddingStart="36dp"
+        android:paddingEnd="36dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="calcolatore di dosaggio farmaci"
+        android:textSize="14sp"
+        android:textColor="#66816C"
+        android:layout_marginTop="18dp" />
+
+</LinearLayout>
