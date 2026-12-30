@@ -138,11 +138,12 @@ class MainActivity : AppCompatActivity() {
             isVerticalScrollBarEnabled = true
         }
 
-        val adapter = android.widget.ArrayAdapter(
+        val adapter = object : android.widget.ArrayAdapter<String>(
             this,
-            android.R.layout.simple_list_item_1,
+            R.layout.item_farmaco,
+            R.id.txtDrugItem,
             availableDrugs
-        )
+        ) {}
 
         listView.adapter = adapter
 

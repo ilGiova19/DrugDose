@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="15dp"
+    android:paddingBottom="15dp">
+
+    <TextView
+        android:id="@+id/txtDrugItem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nome farmaco"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#245C35" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E8F0E8"
+        android:layout_marginTop="12dp" />
+
+</LinearLayout>
