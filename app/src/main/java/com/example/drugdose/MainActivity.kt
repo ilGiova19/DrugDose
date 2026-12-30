@@ -46,13 +46,6 @@ class MainActivity : AppCompatActivity() {
         try {
             doseRules = drugRepository.loadDoseRules()
 
-            showMessage(
-                "Caricamento completato",
-                "Regole caricate: ${doseRules.size}\n\n" +
-                        doseRules.joinToString("\n") {
-                            "${it.drugName} - ${it.indication}"
-                        }
-            )
 
         } catch (e: Exception) {
             showMessage(
