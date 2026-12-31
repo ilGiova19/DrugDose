@@ -517,7 +517,14 @@ class MainActivity : AppCompatActivity() {
 
         addSection(
             "Fonte scientifica",
-            rule.source
+            buildString {
+                append(rule.source.document)
+                append("\nTipo: ${rule.source.type}")
+
+                rule.source.sections?.let {
+                    append("\nSezioni: $it")
+                }
+            }
         )
 
         val scrollView = android.widget.ScrollView(this).apply {
@@ -824,7 +831,14 @@ class MainActivity : AppCompatActivity() {
             warningsText
 
         resultView.findViewById<TextView>(R.id.txtSource).text =
-            rule.source
+            buildString {
+                append(rule.source.document)
+                append("\nTipo: ${rule.source.type}")
+
+                rule.source.sections?.let {
+                    append("\nSezioni: $it")
+                }
+            }
 
 // Mostra la schermata del risultato
         AlertDialog.Builder(this)

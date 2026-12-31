@@ -1,4 +1,3 @@
-
 {
   "drugs": [
     {
@@ -29,7 +28,7 @@
             "document": "Iverscab 3 mg",
             "type": "RCP",
             "sections": "4.1-4.3",
-            "url": null
+            "url": "https://mediately.co/it/drugs/GETNHXR72yS51nxr0JQW9RLgcoW/iverscab-4-cpr-3-mg"
           }
         }
       ]
@@ -63,7 +62,7 @@
             "document": "Aisoskin",
             "type": "RCP",
             "sections": "Posologia e avvertenze",
-            "url": null
+            "url": "https://mediately.co/it/drugs/C7rXTMWz8YJP0xoOh3eXBvVeGaj/aisoskin-10-mg-capsule-molli"
           }
         }
       ]
@@ -96,7 +95,7 @@
             "document": "Terbinafina TecniGen",
             "type": "RCP",
             "sections": "Posologia e avvertenze",
-            "url": null
+            "url": "https://mediately.co/it/drugs/2AgTmAqq16kP0ya0emf7UsaoYGr/terbinafina-tecnigen-250-mg-compresse"
           }
         }
       ]
@@ -129,7 +128,7 @@
             "document": "Aciclovir EG",
             "type": "RCP",
             "sections": "Posologia",
-            "url": null
+            "url": "https://mediately.co/it/drugs/KraooXhJpxd1M5XG8vM2QHhZPtL/aciclovir-eg-25-cpr-200-mg"
           }
         }
       ]
@@ -164,7 +163,7 @@
             "document": "NICE NG198 - Acne vulgaris: management",
             "type": "Linea guida",
             "sections": "Raccomandazione 1.5.1 e tabella 1",
-            "url": null
+            "url": "https://www.nice.org.uk/guidance/ng198/chapter/Recommendations"
           }
         }
       ]
@@ -231,7 +230,7 @@
             "document": "Neotigason",
             "type": "RCP",
             "sections": "4.2, 4.3 e 4.4",
-            "url": null
+            "url": "https://mediately.co/it/drugs/WnmIrUN3GRfDKVG1NEgARZU6RY5/neotigason-10-mg-capsule-rigide"
           }
         }
       ]
@@ -265,7 +264,7 @@
             "document": "Itraconazolo Mylan Generics",
             "type": "RCP",
             "sections": "4.1-4.4",
-            "url": null
+            "url": "https://mediately.co/it/drugs/3iyjUIDt1BJxgB62c0232TZUh7K/itraconazolo-mylan-generics-100-mg-capsule-rigide"
           }
         }
       ]
@@ -299,7 +298,7 @@
             "document": "Fluconazolo Accord",
             "type": "RCP",
             "sections": "4.2",
-            "url": null
+            "url": "https://mediately.co/it/drugs/CMhVkFien0aDkNc1iag0whMKDiL/fluconazolo-accord-150-mg-capsule-rigide"
           }
         }
       ]
@@ -333,7 +332,7 @@
             "document": "Valtrex",
             "type": "RCP",
             "sections": "4.2 e 4.4",
-            "url": null
+            "url": "https://www.medicines.org.uk/emc/medicine/2185"
           }
         }
       ]
@@ -368,7 +367,7 @@
             "document": "Minocin MR 100 mg",
             "type": "SmPC",
             "sections": "4.1-4.4",
-            "url": null
+            "url": "https://www.medicines.org.uk/emc/product/9519/smpc"
           }
         }
       ]
@@ -404,7 +403,7 @@
             "document": "Lymecycline 408 mg",
             "type": "SmPC",
             "sections": "4.2",
-            "url": null
+            "url": "https://www.medicines.org.uk/emc/product/101121/smpc"
           }
         }
       ]
@@ -440,7 +439,7 @@
             "document": "Permethrin 5% Cream",
             "type": "SmPC",
             "sections": "4.2",
-            "url": null
+            "url": "https://www.medicines.org.uk/emc/medicine/21718/spc"
           }
         }
       ]
@@ -480,7 +479,6 @@
         }
       ]
     },
-
     {
       "name": "Minoxidil",
       "indications": [
@@ -513,7 +511,7 @@
             "document": "Minoximen 5% soluzione cutanea",
             "type": "RCP",
             "sections": "4.1-4.4",
-            "url": null
+            "url": "https://mediately.co/it/drugs/W02KoJsBjUvij1BXm21V0tNJUVD/minoximen-5-soluzione-cutanea"
           }
         }
       ]
@@ -550,7 +548,7 @@
             "document": "Propecia 1 mg",
             "type": "RCP",
             "sections": "4.1-4.4",
-            "url": null
+            "url": "https://mediately.co/it/drugs/5YA1T8GDmdRujSXAobC8DjslGGW/propecia-1-mg-compresse"
           }
         }
       ]
