@@ -97,6 +97,13 @@ class MainActivity : AppCompatActivity() {
             calculateDose()
         }
 
+        val btnInformazioni = findViewById<TextView>(R.id.btnInformazioni)
+
+        btnInformazioni.setOnClickListener {
+            val intent = android.content.Intent(this, InformazioniActivity::class.java)
+            startActivity(intent)
+        }
+
 
     }
 
