@@ -118,27 +118,29 @@
       "name": "Doxiciclina",
       "indications": [
         {
-          "name": "Acne",
+          "name": "Acne moderata-grave",
           "doseType": "FIXED",
-          "doseValue": null,
-          "unit": "mg",
-          "resultUnit": "mg",
+          "doseValue": 100,
+          "unit": "mg/die",
+          "resultUnit": "mg/die",
           "minDose": null,
           "maxDose": null,
-          "doseLimitsUnit": "mg",
+          "doseLimitsUnit": "mg/die",
           "weightRanges": [],
           "minWeight": null,
-          "minAge": null,
+          "minAge": 12,
           "maxAge": null,
-          "frequency": null,
-          "duration": null,
+          "frequency": "Una volta al giorno",
+          "duration": "Ciclo iniziale di 12 settimane",
           "warnings": [
-            "Verificare il RCP della specifica formulazione.",
-            "Attenzione alla fotosensibilità.",
-            "Non utilizzare in gravidanza.",
-            "Valutare le restrizioni pediatriche."
+            "Non utilizzare in gravidanza o durante l'allattamento.",
+            "Non utilizzare nei bambini di età inferiore a 12 anni.",
+            "Può causare fotosensibilità.",
+            "Non utilizzare come monoterapia antibiotica per l'acne.",
+            "Associare a un trattamento topico secondo le indicazioni cliniche.",
+            "L'impiego degli antibiotici richiede attenzione al rischio di resistenza antimicrobica."
           ],
-          "source": "Da documentare: RCP specifico"
+          "source": "NICE NG198 - Acne vulgaris: management, raccomandazione 1.5.1 e tabella 1"
         }
       ]
     },
@@ -167,6 +169,122 @@
             "Utilizzare sotto controllo medico."
           ],
           "source": "Da documentare: RCP specifico"
+        }
+      ]
+    },
+    {
+      "name": "Acitretina",
+      "indications": [
+        {
+          "name": "Psoriasi",
+          "doseType": "FIXED",
+          "doseValue": null,
+          "unit": "mg/die",
+          "resultUnit": "mg/die",
+          "minDose": null,
+          "maxDose": null,
+          "doseLimitsUnit": "mg/die",
+          "weightRanges": [],
+          "minWeight": null,
+          "minAge": 18,
+          "maxAge": null,
+          "frequency": "Posologia individualizzata",
+          "duration": "Da stabilire in base alla risposta clinica e alla tollerabilità",
+          "warnings": [
+            "Il dosaggio deve essere individualizzato.",
+            "Farmaco altamente teratogeno.",
+            "Richiede rigorose misure di prevenzione della gravidanza.",
+            "Necessario monitoraggio della funzionalità epatica e dei lipidi.",
+            "Prescrizione riservata a medici esperti nell'impiego dei retinoidi sistemici."
+          ],
+          "source": "RCP Neotigason - paragrafi 4.2, 4.3 e 4.4"
+        }
+      ]
+    },
+    {
+      "name": "Itraconazolo",
+      "indications": [
+        {
+          "name": "Tinea corporis e tinea cruris",
+          "doseType": "FIXED",
+          "doseValue": 100,
+          "unit": "mg/die",
+          "resultUnit": "mg/die",
+          "minDose": null,
+          "maxDose": null,
+          "doseLimitsUnit": "mg/die",
+          "weightRanges": [],
+          "minWeight": null,
+          "minAge": null,
+          "maxAge": null,
+          "frequency": "Una volta al giorno",
+          "duration": "2 settimane",
+          "warnings": [
+            "Assumere immediatamente dopo un pasto principale.",
+            "Attenzione alle numerose interazioni farmacologiche.",
+            "Controindicato in determinate condizioni di insufficienza cardiaca.",
+            "Valutare la funzionalità epatica.",
+            "Utilizzare sotto controllo medico."
+          ],
+          "source": "RCP Itraconazolo Mylan Generics - paragrafi 4.1-4.4"
+        }
+      ]
+    },
+    {
+      "name": "Fluconazolo",
+      "indications": [
+        {
+          "name": "Dermatofitosi cutanee",
+          "doseType": "FIXED",
+          "doseValue": 150,
+          "unit": "mg",
+          "resultUnit": "mg",
+          "minDose": null,
+          "maxDose": null,
+          "doseLimitsUnit": "mg",
+          "weightRanges": [],
+          "minWeight": null,
+          "minAge": null,
+          "maxAge": null,
+          "frequency": "Una volta alla settimana",
+          "duration": "Da 2 a 4 settimane",
+          "warnings": [
+            "La posologia dipende dal tipo e dalla sede dell'infezione.",
+            "Può essere necessario un aggiustamento in caso di insufficienza renale.",
+            "Attenzione alle interazioni farmacologiche.",
+            "Valutare il rischio di prolungamento dell'intervallo QT.",
+            "Utilizzare sotto controllo medico."
+          ],
+          "source": "RCP Fluconazolo Accord - paragrafo 4.2"
+        }
+      ]
+    },
+    {
+      "name": "Valaciclovir",
+      "indications": [
+        {
+          "name": "Herpes zoster",
+          "doseType": "FIXED",
+          "doseValue": 1000,
+          "unit": "mg",
+          "resultUnit": "mg",
+          "minDose": null,
+          "maxDose": null,
+          "doseLimitsUnit": "mg",
+          "weightRanges": [],
+          "minWeight": null,
+          "minAge": null,
+          "maxAge": null,
+          "frequency": "Tre volte al giorno",
+          "duration": "7 giorni",
+          "warnings": [
+            "La dose deve essere adattata in caso di insufficienza renale.",
+            "È importante mantenere un'adeguata idratazione.",
+            "Prestare attenzione nei pazienti anziani e con funzionalità renale ridotta.",
+            "Utilizzare sotto controllo medico.",
+            "Questo calcolatore non effettua l'aggiustamento della dose in base alla funzione renale."
+          ],
+          "source": "RCP Valtrex EMA - paragrafi 4.2 e 4.4"
         }
       ]
     }
