@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F8F4"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Informazioni su DrugDose"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#245C35"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Scopri il funzionamento e le caratteristiche dell'applicazione."
+            android:textSize="14sp"
+            android:textColor="#66816C"
+            android:layout_marginBottom="20dp" />
+
+        <!-- SCOPO -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Scopo dell'applicazione"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:textColor="#245C35" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="DrugDose è un'applicazione didattica progettata per illustrare il calcolo dei dosaggi farmacologici sulla base di regole predefinite e dei parametri del paziente."
+            android:textSize="15sp"
+            android:textColor="#555555"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- FORMULE -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Formule di calcolo"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:textColor="#245C35" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Dose per peso (PER_KG)&#10;La dose viene calcolata moltiplicando la quantità prevista per ogni kg di peso corporeo per il peso del paziente.&#10;&#10;Dose = dose per kg × peso&#10;&#10;Dose per superficie corporea (PER_M2)&#10;La dose viene calcolata utilizzando la superficie corporea del paziente.&#10;&#10;BSA = √(peso × altezza / 3600)&#10;Dose = dose per m² × BSA&#10;&#10;Dose fissa (FIXED)&#10;Viene utilizzata una quantità prestabilita, indipendentemente dal peso e dall'altezza.&#10;&#10;Fasce di peso (WEIGHT_RANGE)&#10;La quantità viene individuata selezionando la fascia di peso nella quale rientra il paziente."
+            android:textSize="15sp"
+            android:textColor="#555555"
+            android:lineSpacingExtra="4dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- LIMITI -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Limiti del calcolatore"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:textColor="#245C35" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="I risultati dipendono dalle regole e dai dati inseriti nel catalogo locale. L'applicazione non sostituisce la valutazione del medico e non considera necessariamente tutte le condizioni cliniche, le interazioni farmacologiche o le caratteristiche individuali del paziente."
+            android:textSize="15sp"
+            android:textColor="#555555"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- AVVERTENZE -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Avvertenze importanti"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:textColor="#245C35" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="I risultati hanno esclusivamente finalità didattiche e informative. Non costituiscono prescrizioni o raccomandazioni terapeutiche. Non utilizzare l'applicazione per iniziare, modificare o interrompere una terapia. Le informazioni devono essere verificate attraverso fonti ufficiali e da personale sanitario qualificato."
+            android:textSize="15sp"
+            android:textColor="#555555"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp" />
+
+    </LinearLayout>
+
+</ScrollView>
