@@ -527,6 +527,36 @@ class MainActivity : AppCompatActivity() {
             }
         )
 
+        val linkView = TextView(this).apply {
+            text = if (rule.source.url != null) {
+                "Apri documento"
+            } else {
+                "Collegamento non disponibile"
+            }
+
+            textSize = 14f
+            setPadding(0, 0, 0, 24)
+
+            if (rule.source.url != null) {
+                val spannable = android.text.SpannableString("Apri documento")
+
+                spannable.setSpan(
+                    android.text.style.URLSpan(rule.source.url),
+                    0,
+                    spannable.length,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+
+                text = spannable
+                movementMethod = android.text.method.LinkMovementMethod.getInstance()
+                setLinkTextColor(android.graphics.Color.rgb(46, 125, 50))
+            } else {
+                setTextColor(android.graphics.Color.GRAY)
+            }
+        }
+
+        container.addView(linkView)
+
         val scrollView = android.widget.ScrollView(this).apply {
             addView(container)
             isFillViewport = true
