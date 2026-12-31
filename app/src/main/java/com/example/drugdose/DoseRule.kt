@@ -24,5 +24,12 @@ data class DoseRule(
     val frequency: String? = null,
     val duration: String? = null,
     val warnings: List<String> = emptyList(),
-    val source: String
+    val source: DrugSource
+)
+
+data class DrugSource(
+    val document: String,
+    val type: String,
+    val sections: String?,
+    val url: String?
 )

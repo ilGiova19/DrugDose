@@ -58,6 +58,19 @@ class DrugRepository(private val context: Context) {
                 }
 
                 // Creazione della regola
+
+                val sourceJson = indication.getJSONObject("source")
+
+                val source = DrugSource(
+                    document = sourceJson.getString("document"),
+                    type = sourceJson.getString("type"),
+                    sections = if (sourceJson.isNull("sections")) null
+                    else sourceJson.getString("sections"),
+                    url = if (sourceJson.isNull("url")) null
+                    else sourceJson.getString("url")
+                )
+
+
                 val rule = DoseRule(
                     drugName = drugName,
                     indication = indication.getString("name"),
@@ -109,7 +122,7 @@ class DrugRepository(private val context: Context) {
                         indication.getString("duration")
                     },
                     warnings = warnings,
-                    source = indication.getString("source")
+                    source = source
                 )
 
                 rules.add(rule)

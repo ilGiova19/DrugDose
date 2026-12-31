@@ -25,7 +25,12 @@
             "Valutare gravidanza e allattamento.",
             "Controindicata in caso di ipersensibilità al principio attivo."
           ],
-          "source": "Iverscab 3 mg - RCP, paragrafi 4.1-4.3"
+          "source": {
+            "document": "Iverscab 3 mg",
+            "type": "RCP",
+            "sections": "4.1-4.3",
+            "url": null
+          }
         }
       ]
     },
@@ -54,7 +59,12 @@
             "Controllare funzionalità epatica e lipidi.",
             "Non utilizzare senza prescrizione specialistica."
           ],
-          "source": "RCP Aisoskin - Posologia e avvertenze"
+          "source": {
+            "document": "Aisoskin",
+            "type": "RCP",
+            "sections": "Posologia e avvertenze",
+            "url": null
+          }
         }
       ]
     },
@@ -82,7 +92,12 @@
             "La durata dipende dal tipo e dalla sede dell'infezione.",
             "Utilizzare sotto controllo medico."
           ],
-          "source": "RCP Terbinafina TecniGen - Posologia e avvertenze"
+          "source": {
+            "document": "Terbinafina TecniGen",
+            "type": "RCP",
+            "sections": "Posologia e avvertenze",
+            "url": null
+          }
         }
       ]
     },
@@ -110,7 +125,12 @@
             "La posologia dipende dall'indicazione clinica.",
             "Utilizzare sotto controllo medico."
           ],
-          "source": "RCP Aciclovir EG - Posologia"
+          "source": {
+            "document": "Aciclovir EG",
+            "type": "RCP",
+            "sections": "Posologia",
+            "url": null
+          }
         }
       ]
     },
@@ -140,7 +160,12 @@
             "Associare a un trattamento topico secondo le indicazioni cliniche.",
             "L'impiego degli antibiotici richiede attenzione al rischio di resistenza antimicrobica."
           ],
-          "source": "NICE NG198 - Acne vulgaris: management, raccomandazione 1.5.1 e tabella 1"
+          "source": {
+            "document": "NICE NG198 - Acne vulgaris: management",
+            "type": "Linea guida",
+            "sections": "Raccomandazione 1.5.1 e tabella 1",
+            "url": null
+          }
         }
       ]
     },
@@ -168,7 +193,12 @@
             "Valutare controindicazioni e interazioni.",
             "Utilizzare sotto controllo medico."
           ],
-          "source": "Da documentare: RCP specifico"
+          "source": {
+            "document": "RCP specifico da identificare",
+            "type": "Da documentare",
+            "sections": null,
+            "url": null
+          }
         }
       ]
     },
@@ -197,7 +227,12 @@
             "Necessario monitoraggio della funzionalità epatica e dei lipidi.",
             "Prescrizione riservata a medici esperti nell'impiego dei retinoidi sistemici."
           ],
-          "source": "RCP Neotigason - paragrafi 4.2, 4.3 e 4.4"
+          "source": {
+            "document": "Neotigason",
+            "type": "RCP",
+            "sections": "4.2, 4.3 e 4.4",
+            "url": null
+          }
         }
       ]
     },
@@ -226,7 +261,12 @@
             "Valutare la funzionalità epatica.",
             "Utilizzare sotto controllo medico."
           ],
-          "source": "RCP Itraconazolo Mylan Generics - paragrafi 4.1-4.4"
+          "source": {
+            "document": "Itraconazolo Mylan Generics",
+            "type": "RCP",
+            "sections": "4.1-4.4",
+            "url": null
+          }
         }
       ]
     },
@@ -255,7 +295,12 @@
             "Valutare il rischio di prolungamento dell'intervallo QT.",
             "Utilizzare sotto controllo medico."
           ],
-          "source": "RCP Fluconazolo Accord - paragrafo 4.2"
+          "source": {
+            "document": "Fluconazolo Accord",
+            "type": "RCP",
+            "sections": "4.2",
+            "url": null
+          }
         }
       ]
     },
@@ -284,7 +329,12 @@
             "Utilizzare sotto controllo medico.",
             "Questo calcolatore non effettua l'aggiustamento della dose in base alla funzione renale."
           ],
-          "source": "RCP Valtrex EMA - paragrafi 4.2 e 4.4"
+          "source": {
+            "document": "Valtrex",
+            "type": "RCP",
+            "sections": "4.2 e 4.4",
+            "url": null
+          }
         }
       ]
     },
@@ -314,7 +364,12 @@
             "Prestare attenzione in caso di insufficienza renale.",
             "Utilizzare sotto controllo medico."
           ],
-          "source": "SmPC Minocin MR 100 mg - paragrafi 4.1-4.4"
+          "source": {
+            "document": "Minocin MR 100 mg",
+            "type": "SmPC",
+            "sections": "4.1-4.4",
+            "url": null
+          }
         }
       ]
     },
@@ -345,7 +400,12 @@
             "Evitare l'associazione non controllata con prodotti contenenti ferro, calcio, magnesio o zinco.",
             "Utilizzare sotto controllo medico."
           ],
-          "source": "SmPC Lymecycline 408 mg - paragrafo 4.2"
+          "source": {
+            "document": "Lymecycline 408 mg",
+            "type": "SmPC",
+            "sections": "4.2",
+            "url": null
+          }
         }
       ]
     },
@@ -376,7 +436,12 @@
             "La sicurezza sotto i 2 mesi non è stabilita.",
             "Trattare secondo le indicazioni del RCP della specifica formulazione."
           ],
-          "source": "SmPC Permethrin 5% Cream - paragrafo 4.2"
+          "source": {
+            "document": "Permethrin 5% Cream",
+            "type": "SmPC",
+            "sections": "4.2",
+            "url": null
+          }
         }
       ]
     },
@@ -406,7 +471,12 @@
             "Il trattamento prolungato può richiedere una riduzione graduale.",
             "Utilizzare sotto controllo medico."
           ],
-          "source": "SmPC Prednisolone Tablets - paragrafi 4.2-4.4"
+          "source": {
+            "document": "Prednisolone Tablets",
+            "type": "SmPC",
+            "sections": "4.2-4.4",
+            "url": null
+          }
         }
       ]
     },
@@ -439,7 +509,12 @@
             "Sospendere e consultare il medico in caso di dolore toracico, palpitazioni, capogiri o gonfiore.",
             "Utilizzare secondo le indicazioni del medico o del farmacista."
           ],
-          "source": "RCP Minoximen 5% soluzione cutanea - paragrafi 4.1-4.4"
+          "source": {
+            "document": "Minoximen 5% soluzione cutanea",
+            "type": "RCP",
+            "sections": "4.1-4.4",
+            "url": null
+          }
         }
       ]
     },
@@ -471,7 +546,12 @@
             "Segnalare al medico eventuali cambiamenti dell'umore o sintomi depressivi.",
             "Utilizzare sotto controllo medico."
           ],
-          "source": "RCP Propecia 1 mg - paragrafi 4.1-4.4"
+          "source": {
+            "document": "Propecia 1 mg",
+            "type": "RCP",
+            "sections": "4.1-4.4",
+            "url": null
+          }
         }
       ]
     }
