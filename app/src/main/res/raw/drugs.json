@@ -287,6 +287,193 @@
           "source": "RCP Valtrex EMA - paragrafi 4.2 e 4.4"
         }
       ]
+    },
+    {
+      "name": "Minociclina",
+      "indications": [
+        {
+          "name": "Acne",
+          "doseType": "FIXED",
+          "doseValue": 100,
+          "unit": "mg/die",
+          "resultUnit": "mg/die",
+          "minDose": null,
+          "maxDose": null,
+          "doseLimitsUnit": "mg/die",
+          "weightRanges": [],
+          "minWeight": null,
+          "minAge": 12,
+          "maxAge": null,
+          "frequency": "Una volta al giorno",
+          "duration": "Almeno 6 settimane; rivalutare la necessità di proseguire",
+          "warnings": [
+            "Schema riferito alla formulazione a rilascio modificato da 100 mg.",
+            "Non utilizzare nei bambini sotto i 12 anni secondo il RCP della formulazione citata.",
+            "Attenzione al rischio di alterazioni della pigmentazione cutanea.",
+            "Possibili effetti indesiderati epatici e reazioni autoimmuni.",
+            "Prestare attenzione in caso di insufficienza renale.",
+            "Utilizzare sotto controllo medico."
+          ],
+          "source": "SmPC Minocin MR 100 mg - paragrafi 4.1-4.4"
+        }
+      ]
+    },
+    {
+      "name": "Limeciclina",
+      "indications": [
+        {
+          "name": "Acne moderata-grave",
+          "doseType": "FIXED",
+          "doseValue": 408,
+          "unit": "mg/die",
+          "resultUnit": "mg/die",
+          "minDose": null,
+          "maxDose": null,
+          "doseLimitsUnit": "mg/die",
+          "weightRanges": [],
+          "minWeight": null,
+          "minAge": 12,
+          "maxAge": null,
+          "frequency": "Una volta al giorno",
+          "duration": "Almeno 8 settimane; limitare la durata secondo risposta clinica",
+          "warnings": [
+            "Ogni capsula contiene 408 mg di limeciclina, equivalenti a 300 mg di tetraciclina base.",
+            "Non utilizzare nei bambini sotto gli 8 anni.",
+            "Sicurezza ed efficacia non stabilite sotto i 12 anni per la formulazione citata.",
+            "Controindicata in caso di insufficienza renale manifesta secondo il RCP citato.",
+            "Attenzione alla fotosensibilità.",
+            "Evitare l'associazione non controllata con prodotti contenenti ferro, calcio, magnesio o zinco.",
+            "Utilizzare sotto controllo medico."
+          ],
+          "source": "SmPC Lymecycline 408 mg - paragrafo 4.2"
+        }
+      ]
+    },
+    {
+      "name": "Permetrina",
+      "indications": [
+        {
+          "name": "Scabbia",
+          "doseType": "FIXED",
+          "doseValue": null,
+          "unit": "crema 5%",
+          "resultUnit": "applicazione cutanea",
+          "minDose": null,
+          "maxDose": null,
+          "doseLimitsUnit": "applicazione cutanea",
+          "weightRanges": [],
+          "minWeight": null,
+          "minAge": null,
+          "maxAge": null,
+          "frequency": "Applicazione cutanea; eventuale ripetizione dopo 7-14 giorni secondo RCP",
+          "duration": "Lasciare agire secondo le istruzioni della specifica formulazione",
+          "warnings": [
+            "Medicinale esclusivamente per uso cutaneo.",
+            "Non ingerire.",
+            "La quantità dipende dall'età e dalla superficie corporea da trattare.",
+            "Non applicare su mucose o vicino agli occhi.",
+            "Nei bambini sotto i 2 anni utilizzare soltanto sotto supervisione medica.",
+            "La sicurezza sotto i 2 mesi non è stabilita.",
+            "Trattare secondo le indicazioni del RCP della specifica formulazione."
+          ],
+          "source": "SmPC Permethrin 5% Cream - paragrafo 4.2"
+        }
+      ]
+    },
+    {
+      "name": "Prednisolone",
+      "indications": [
+        {
+          "name": "Patologie infiammatorie dermatologiche",
+          "doseType": "FIXED",
+          "doseValue": null,
+          "unit": "mg/die",
+          "resultUnit": "mg/die",
+          "minDose": null,
+          "maxDose": null,
+          "doseLimitsUnit": "mg/die",
+          "weightRanges": [],
+          "minWeight": null,
+          "minAge": null,
+          "maxAge": null,
+          "frequency": "Posologia individualizzata",
+          "duration": "Da stabilire in base alla patologia e alla risposta clinica",
+          "warnings": [
+            "La dose deve essere individualizzata.",
+            "Utilizzare la dose minima efficace.",
+            "Non interrompere bruscamente dopo trattamenti prolungati.",
+            "Valutare il rischio di infezioni e gli effetti metabolici.",
+            "Il trattamento prolungato può richiedere una riduzione graduale.",
+            "Utilizzare sotto controllo medico."
+          ],
+          "source": "SmPC Prednisolone Tablets - paragrafi 4.2-4.4"
+        }
+      ]
+    },
+
+    {
+      "name": "Minoxidil",
+      "indications": [
+        {
+          "name": "Alopecia androgenetica",
+          "doseType": "FIXED",
+          "doseValue": 1,
+          "unit": "ml per applicazione",
+          "resultUnit": "ml",
+          "minDose": null,
+          "maxDose": null,
+          "doseLimitsUnit": "ml",
+          "weightRanges": [],
+          "minWeight": null,
+          "minAge": 18,
+          "maxAge": 55,
+          "frequency": "Due applicazioni al giorno, preferibilmente mattina e sera. Non superare 2 ml al giorno.",
+          "duration": "Valutare la risposta dopo 3-4 mesi di trattamento.",
+          "warnings": [
+            "Riferimento: soluzione cutanea al 5%, non schiuma.",
+            "Applicare esclusivamente sul cuoio capelluto asciutto.",
+            "Non superare 1 ml per applicazione e 2 ml al giorno.",
+            "Non applicare su altre zone del corpo o su cute irritata o lesa.",
+            "Lavare accuratamente le mani dopo l'applicazione.",
+            "Non raccomandato sotto i 18 anni e sopra i 55 anni per la formulazione citata.",
+            "Sospendere e consultare il medico in caso di dolore toracico, palpitazioni, capogiri o gonfiore.",
+            "Utilizzare secondo le indicazioni del medico o del farmacista."
+          ],
+          "source": "RCP Minoximen 5% soluzione cutanea - paragrafi 4.1-4.4"
+        }
+      ]
+    },
+    {
+      "name": "Finasteride",
+      "indications": [
+        {
+          "name": "Alopecia androgenetica",
+          "doseType": "FIXED",
+          "doseValue": 1,
+          "unit": "mg",
+          "resultUnit": "mg",
+          "minDose": null,
+          "maxDose": null,
+          "doseLimitsUnit": "mg",
+          "weightRanges": [],
+          "minWeight": null,
+          "minAge": 18,
+          "maxAge": 41,
+          "frequency": "Una volta al giorno",
+          "duration": "Trattamento continuativo; rivalutare periodicamente l'efficacia e la necessità di proseguire.",
+          "warnings": [
+            "Riferimento: finasteride 1 mg in compresse per uso orale.",
+            "Indicata per l'alopecia androgenetica maschile.",
+            "Non indicata nelle donne e nei minori di 18 anni.",
+            "Non superare la dose di 1 mg al giorno.",
+            "Le donne in gravidanza o che potrebbero esserlo non devono manipolare compresse rotte o frantumate.",
+            "Possibili effetti indesiderati a livello sessuale e dell'umore.",
+            "Segnalare al medico eventuali cambiamenti dell'umore o sintomi depressivi.",
+            "Utilizzare sotto controllo medico."
+          ],
+          "source": "RCP Propecia 1 mg - paragrafi 4.1-4.4"
+        }
+      ]
     }
   ]
 }
